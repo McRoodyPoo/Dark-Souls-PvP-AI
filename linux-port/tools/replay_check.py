@@ -37,7 +37,8 @@ for f in sorted(glob.glob(str(REC_DIR / "*.jsonl.gz"))):
             pad = Pad(); b.tick(p, e, 0.0, r["t"], pad)
             if b._woke_t != last_woke:
                 last_woke, wakes = b._woke_t, wakes + 1
-            if pad.buttons & 0x20 and r["t"] - b._woke_t < 1500:
+            if pad.buttons & 0x20 and r["t"] - b._woke_t < 1500 and b.attack_type.name != "BACKSTAB":
+                # (the backstab kick into an open window is allowed on wake-up - user 2026-11-25)
                 wake_r1 += 1
             for line in b.log:
                 m = re.match(r"start (?:attack|dodge) ([A-Z_]+)", line)

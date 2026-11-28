@@ -30,9 +30,10 @@ ALL = "_all"
 # Each style is a set of dial values for the brain (brain.DEFAULT_STYLE has the defaults).
 NEUTRAL_STYLES = {
     "balanced": {},                                                    # the hand-tuned defaults
-    "pressure": {"race_static_ms": 600, "run_bs_closing": 2.0, "footsie_in_m": 0.0, "footsie_out_m": 1.0},
-    "bait":     {"race_static_ms": 2000, "run_bs_closing": 1.8, "footsie_in_m": 0.5, "footsie_out_m": 1.8},
-    "racer":    {"race_static_ms": 300, "run_bs_closing": 2.8},
+    # all shifted more aggressive 2026-11-25 (user: "passive" in fights)
+    "pressure": {"race_static_ms": 300, "run_bs_closing": 1.5, "footsie_in_m": -0.2, "footsie_out_m": 0.6},
+    "bait":     {"race_static_ms": 1200, "run_bs_closing": 1.8, "footsie_in_m": 0.3, "footsie_out_m": 1.4},
+    "racer":    {"race_static_ms": 200, "run_bs_closing": 2.2},
 }
 WAKEUP_STYLES = {
     "quick": {"wait_out_chance": 0.1},
@@ -136,9 +137,16 @@ class Profiles:
         if not force and now - self._dirty_t < 10000:
             return
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(self.data, indent=1, sort_keys=True))
-        tmp.replace(self.path)
+        # (a tmp of our own: 2026-11-27 a replay check saving the same file renamed "profiles.tmp"
+        # away under the live bot, and the FileNotFoundError ended his fight - a failed save waits)
+        import os
+        tmp = self.path.with_suffix(f".{os.getpid()}.tmp")
+        try:
+            tmp.write_text(json.dumps(self.data, indent=1, sort_keys=True))
+            tmp.replace(self.path)
+        except OSError:
+            self._dirty_t = now
+            return
         self._dirty_t = None
 
 
@@ -268,7 +276,7 @@ class Adapter:
     @staticmethod
     def setup_of(e) -> str | None:
         """Their main weapon (right hand, by weapon class: upgrades/infusions don't count).
-        The exact pair in hand changes every few seconds as people swap, which split player A
+        The exact pair in hand changes every few seconds as people swap, which split player_783173
         into 35 'setups' with a few exchanges each."""
         r = getattr(e, "r_weapon", 0) or 0
         return str(r // 1000) if r > 0 else None

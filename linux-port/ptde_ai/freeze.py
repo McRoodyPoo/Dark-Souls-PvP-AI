@@ -1,6 +1,6 @@
 """Catch the bot's position freezing mid-fight, and find out whether it's really stuck.
 
-Overnight 2026-11-24 (player A), in the three longest fights the bot's position stopped changing
+Overnight 2026-11-24 (player_783173), in the three longest fights the bot's position stopped changing
 for 2-15 minutes - twice right after being backstabbed - while its HP, facing and animations
 kept updating and it kept pushing the stick. Both position reads (the per-frame one and the
 slow PLAYER chain) froze together. Either the character was really stuck in the game or the
@@ -44,6 +44,9 @@ def save_screenshot(path: Path) -> None:
     threading.Thread(target=run, daemon=True).start()
 
 
+DEAD_TRIES = 2
+
+
 class FreezeWatch:
     def __init__(self, screenshots: bool = True):
         self.screenshots = screenshots
@@ -58,6 +61,7 @@ class FreezeWatch:
         self.try_until = 0.0
         self.try_check = None      # (time, pos) to compare after a roll
         self.tries = 0
+        self.dead = 0              # roll tries that didn't even start a roll animation
         self.quiet_until = 0.0
 
     def arrived(self, now: float) -> None:
@@ -67,6 +71,13 @@ class FreezeWatch:
 
     def reset(self) -> None:
         self.pos, self.frozen, self.t_pushed, self.try_check = None, False, None, None
+        self.dead = 0
+
+    @property
+    def inputs_dead(self) -> bool:
+        """Frozen, and 2 roll presses didn't even start a roll: the game isn't reading the bot pad
+        (live 2026-11-26 after a reload: 41 s frozen, 7 roll tries, Dragon Blood and the bow failed)."""
+        return self.frozen and self.dead >= DEAD_TRIES
 
     def update(self, p, pad, cam: dict, now: float, engaged: bool) -> list[str]:
         """Call each bot tick after the brain set the pad. May add a roll press. Returns log lines."""
@@ -86,6 +97,7 @@ class FreezeWatch:
                 out.append(f"position moving again after {(now - self.t_frozen + FROZEN_MS) / 1000:.1f} s "
                            f"frozen ({self.tries} roll tries)")
             self.pos, self.t_moved, self.frozen, self.tries, self.try_check = here, now, False, 0, None
+            self.dead = 0
             return out
         pushing = abs(pad.lx - MIDDLE) > PUSH or abs(pad.ly - MIDDLE) > PUSH
         if pushing:
@@ -126,6 +138,8 @@ class FreezeWatch:
             pad.buttons |= CIRCLE
         elif self.try_check is not None and now >= self.try_check[0]:
             out.append(f"frozen: roll try {self.tries} didn't move us (anim {p.animation_type})")
+            if p.animation_type == 0:
+                self.dead += 1
             self.try_check = None
             self.try_at = now + TRY_EVERY_MS
         return out

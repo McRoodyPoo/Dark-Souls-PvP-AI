@@ -20,12 +20,19 @@ from .gamepad import CIRCLE, CROSS, R3, SELECT
 
 MIN_ARRIVE_MS = 4500      # after the summon starts: loading + materialising
 START_DELAY_MS = 1000     # then this long idle with the host in view
+FORCED_DELAY_MS = 200     # round-end / back-from-the-dugout bow: already in the arena, no arrival to wait out
 FACE_GIVE_UP_MS = 4000    # can't face them in this long: skip the bow (never bow facing away)
 FACE_HOLD_MS = 150        # facing them this long (stick centred) before the bow
 FACE_DEG = 20.0
-MENU_WAIT_MS = 600        # gesture menu opening
+# Turning on the spot: full-strength stick pulses. Live 2026-11-24 the bot pushed the stick at 35%
+# for 4 s and never moved or turned (inside the game's dead zone), then skipped every bow
+# (user: "he stopped bowing at spawn"). A short full push turns the character; the rest lets it
+# stop so it doesn't walk off (or into the host).
+FACE_PUSH_MS = 70
+FACE_REST_MS = 80
+MENU_WAIT_MS = 350        # gesture menu opening (faster, user 2026-11-25)
 VERIFY_MS = 1200          # bow animation must start within this after A
-BOW_MS = 2600             # let the bow play out
+BOW_MS = 4000             # the bow (a00_6800): cancellable from 2000 ms (TAE); +2 s so it plays out (user 2026-11-28)
 CLOSE_MS = 400            # B to close a menu that may be open, before retrying
 MAX_TRIES = 3
 TIMEOUT_MS = 25000        # from the summon starting
@@ -101,7 +108,7 @@ class Greeter:
                 return "host attacked as we arrived: fighting"
             if (p.animation_type == 0 and p.sub in (Sub.NEUTRAL, Sub.RECOVER)
                     and (self.force or now - self.t_start > MIN_ARRIVE_MS)):
-                if now - self.t_state > START_DELAY_MS:
+                if now - self.t_state > (FORCED_DELAY_MS if self.force else START_DELAY_MS):
                     self._go(FACE, now)
             else:
                 self.t_state = now                 # still arriving / busy
@@ -128,8 +135,8 @@ class Greeter:
             if now - self.t_state > FACE_GIVE_UP_MS:
                 self._go(DONE, now)
                 return "couldn't face them: skipping the bow"
-            if cam_yaw is not None:
-                pad.lx, pad.ly = steer.stick_for_heading(h, cam_yaw, magnitude=0.35)
+            if cam_yaw is not None and (now - self.t_state) % (FACE_PUSH_MS + FACE_REST_MS) < FACE_PUSH_MS:
+                pad.lx, pad.ly = steer.stick_for_heading(h, cam_yaw)
             return None
 
         if self.state == OPEN:

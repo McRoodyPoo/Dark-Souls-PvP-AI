@@ -108,6 +108,7 @@ class RealPad:
     def __init__(self):
         self.state = PadState()
         self.device: evdev.InputDevice | None = None
+        self.connects = 0                # how many times a controller has (re)connected
         self._lock = threading.Lock()
         self._stop = False
         self._thread = threading.Thread(target=self._run, daemon=True)
@@ -173,6 +174,7 @@ class RealPad:
                 self._setup_axes(dev)
                 with self._lock:
                     self.state = PadState()
+                    self.connects += 1
                 self.device = dev
             try:
                 r, _, _ = select.select([self.device.fd], [], [], 0.2)

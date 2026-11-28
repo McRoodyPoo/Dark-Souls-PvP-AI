@@ -1,0 +1,13 @@
+# One experiment at a time: the bot plays one arm per round (the arm this opponent has seen least),
+# switches at each round end, and writes every round to records/ab.jsonl.
+#   python tools/ab_report.py      -> which arm is ahead, and whether there are enough rounds to believe it
+# Arms set knobs / switches from rules.txt; anything an arm doesn't mention keeps its rules.txt value.
+# Edit and save while the bot runs (applies from the next round). Empty this file to stop testing.
+
+name = bait_vs_race
+
+[A]
+bait = True
+
+[B]
+bait = False

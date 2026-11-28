@@ -14,30 +14,77 @@ from __future__ import annotations
 from .gamepad import CIRCLE, CROSS, START
 
 TAP_MS = 100
-MENU_OPEN_MS = 700          # after Start, before the first A
-PRESS_GAP_MS = 400          # between A presses (time to see the use animation start)
+# Faster (user, 2026-11-25: "he should be able to execute these inputs faster"). Live the whole
+# Blessing took ~4 s, and the third B backed out past the menu into a BACKSTEP (a00_0680) every
+# time: after the item's used the menu is two levels deep (item list, main menu), so two Bs.
+MENU_OPEN_MS = 400          # after Start, before the first A
+PRESS_GAP_MS = 300          # between A presses (the use animation shows ~70 ms after the A)
 MAX_A = 6
-SETTLE_MS = 2500            # after it worked: let the drink finish before closing the menu
-CLOSE_PRESSES = 3
-CLOSE_GAP_MS = 300
+SETTLE_MS = 200             # drinking (a00_7500): close the menu now - Bs go to the menu, and the
+                            # drink can't be cancelled before 1800 ms anyway (TAE)
+CLOSE_PRESSES = 2           # item list -> main menu -> closed (a third B was a backstep)
+CLOSE_GAP_MS = 200
 FAIL_BACKOFF_MS = 300_000   # nothing healed: don't try again for a while
 ABORT_BACKOFF_MS = 8000     # a fight cut it short: not again straight away
 FAR_M = 15.0                # an opponent further than this isn't a fight in progress
 
 
-def between_fights(waiting_turn: bool, my_hp: int, opponent_fightable: bool, their_hp: int,
-                   dist: float) -> bool:
-    """Only heal BETWEEN fights (live 2026-11-24 it tried mid-fight at 6 m and at 212 HP):
-    waiting our turn in the dugout, or the round is over (us or them at 1 HP), or there's no
-    opponent at all / none within FAR_M. Distance alone inside a fight never counts."""
-    if waiting_turn:
-        return True
-    if my_hp <= 1:
-        return True
-    if not opponent_fightable or dist > FAR_M:
-        return True
-    return their_hp <= 1
+ROUND_BREAK_MS = 12000      # after a round ends (someone at 1 HP): heal in this break
+NO_FOE_MS = 8000            # no fightable player within FAR_M this long = no fight on
+HIT_HP = 5                  # our HP dropping more than this = they're fighting us
+
+
+class RoundWatch:
+    """Between fights or not, with memory (user 2026-11-24: "He's healing mid fight again and
+    not healing between rounds").
+
+    Live: every mid-fight heal came the tick the opponent's slot briefly read as an NPC ("not
+    engaging: chr type 5") - "no opponent" counted as between fights, and one got the bot killed
+    (813 -> 0). And between rounds the 1 HP moment lasts a second or two (they drink straight
+    away) while we're still in our backstab animation, so it was over before we were idle.
+
+    Now: a round ending (us or them at 1 HP) opens a ROUND_BREAK_MS break, closed early only
+    when they hit us or swing at us; "no opponent" needs NO_FOE_MS without a player near; and
+    waiting our turn in the dugout always counts."""
+
+    def __init__(self):
+        self.last_foe = -1e9
+        self.break_until = -1e9
+        self.prev_hp = None
+
+    def update(self, now: float, waiting_turn: bool, my_hp: int, foe_near: bool, their_hp,
+               swung_at: bool) -> bool:
+        hit = self.prev_hp is not None and my_hp < self.prev_hp - HIT_HP
+        self.prev_hp = my_hp
+        if foe_near:
+            self.last_foe = now
+        if (hit and my_hp > 1) or swung_at:
+            self.break_until = -1e9                # they're fighting us: the break's over
+        if my_hp <= 1 or (foe_near and their_hp is not None and their_hp <= 1):
+            self.break_until = now + ROUND_BREAK_MS   # a round just ended
+        return waiting_turn or now < self.break_until or now - self.last_foe > NO_FOE_MS
+
+
 MIN_MISSING_FRAC = 0.10     # heal when this much HP is missing
+SETTLE_BEFORE_MS = 500      # between fights AND standing idle this long before opening the menu
+
+
+class Gate:
+    """Don't heal too early (user 2026-11-24: "it's using divine blessings too early ... he's
+    not using them even though he's opening the menu"). Live: it opened the menu during its own
+    backstab animation and on a misread "round over" - the A presses went nowhere. Only once
+    it's been between fights and standing idle (no animation of our own) for SETTLE_BEFORE_MS."""
+
+    def __init__(self):
+        self.since: float | None = None
+
+    def ready(self, now: float, between: bool, idle: bool) -> bool:
+        if not (between and idle):
+            self.since = None
+            return False
+        if self.since is None:
+            self.since = now
+        return now - self.since >= SETTLE_BEFORE_MS
 
 IDLE, OPENING, PRESSING, DRINKING, CLOSING = "idle", "opening", "pressing", "drinking", "closing"
 
@@ -76,11 +123,15 @@ class Healer:
         self.state, self.t, self.closes = CLOSING, now, 1
         self._tap(CIRCLE, now)
 
-    def abort(self, now: float, pad) -> None:
-        """A fight started mid-heal: back out of the menu and give up for now."""
+    def abort(self, now: float, pad) -> str | None:
+        """Someone swings at us mid-heal: back out of the menu and give up for now. (Not just
+        because the opponent drank too - in 1 HP rounds both sides heal before the next one.)"""
         if self.state in (OPENING, PRESSING, DRINKING):
+            was = self.state
             self._close(now)
             self.retry_at = max(self.retry_at, now + ABORT_BACKOFF_MS)
+            return f"heal: cut short ({was}): they're swinging at us"
+        return None
 
     def update(self, hp: int, anim: int, now: float, pad) -> str | None:
         """Call every tick while active; drives the pad. Returns a log line on outcomes."""
@@ -110,7 +161,7 @@ class Healer:
         if self.state == DRINKING:
             if now - self.t >= SETTLE_MS:
                 self._close(now)
-                return f"healed: {self.hp0} -> {hp} HP"
+                return f"healed: drinking a Divine Blessing (was {self.hp0} HP)"
             return None
         if self.state == CLOSING:
             if now - self.t >= CLOSE_GAP_MS:

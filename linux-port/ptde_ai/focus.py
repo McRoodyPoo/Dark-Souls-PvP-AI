@@ -25,6 +25,17 @@ report(workspace.activeWindow);
 """
 
 
+def game_in_gamescope() -> bool:
+    """Was DARKSOULS.exe started inside gamescope? (gamescope sets GAMESCOPE_WAYLAND_DISPLAY for
+    everything it runs, and Proton passes the environment on to the game.)"""
+    try:
+        from .process import find_game_pid
+        env = Path(f"/proc/{find_game_pid()}/environ").read_bytes()
+    except Exception:
+        return False
+    return b"GAMESCOPE_WAYLAND_DISPLAY=" in env
+
+
 def _qdbus(*args: str) -> str:
     r = subprocess.run(["qdbus6", "org.kde.KWin", "/Scripting", *args],
                        capture_output=True, text=True, timeout=5)
@@ -58,9 +69,25 @@ class FocusWatch:
             if i >= 0:
                 self.caption = line[i + len(TAG):].rstrip("\n")
 
+    _gs_checked = -1e9
+    _gs = False
+
+    @property
+    def in_gamescope(self) -> bool:
+        """The game runs inside gamescope (user, 2026-11-25: "I wish the bot could still run
+        while the game was tabbed out"). Inside gamescope the game always has focus, whatever
+        window is active on the desktop, so it keeps reading the pad. Re-checked every 10 s."""
+        now = time.monotonic()
+        if now - self._gs_checked > 10.0:
+            self._gs_checked, self._gs = now, game_in_gamescope()
+        return self._gs
+
     @property
     def focused(self) -> bool | None:
-        """True/False once KWin has reported a window; None if unknown."""
+        """True/False once KWin has reported a window; None if unknown. Always True while the
+        game runs inside gamescope."""
+        if self.in_gamescope:
+            return True
         if self.caption is None:
             return None
         return GAME_CAPTION in self.caption.upper()

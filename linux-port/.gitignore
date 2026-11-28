@@ -1,6 +1,7 @@
 # Runtime data: fight recordings and per-opponent records hold other players' Steam names/IDs
 recordings/
 records/
+logs/
 control/
 
 # Python

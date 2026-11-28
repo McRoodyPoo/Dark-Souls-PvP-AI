@@ -1,0 +1,4911 @@
+{
+"foe": {
+"player_5f66c9|player_b3c967": [
+50,
+0,
+5
+],
+"player_5f66c9|player_b83f4a": [
+7,
+0,
+0
+],
+"player_5f66c9|player_b05621": [
+12,
+0,
+3
+],
+"player_5f66c9|player_93e5a2": [
+11,
+0,
+2
+],
+"player_5f66c9|player_08641d": [
+8,
+0,
+0
+],
+"player_5f66c9|player_60bb36": [
+3,
+0,
+0
+],
+"player_5f66c9|player_7b18c9": [
+3,
+0,
+0
+],
+"player_5f66c9|player_8dca36": [
+26,
+0,
+8
+],
+"player_5f66c9|player_6d7c87": [
+11,
+0,
+1
+],
+"player_5f66c9|player_72bbf5": [
+14,
+0,
+2
+],
+"player_5f66c9|player_2294f9": [
+3,
+0,
+0
+],
+"player_5f66c9|player_9b4d99": [
+12,
+0,
+2
+],
+"player_5f66c9|player_63db18": [
+7,
+0,
+1
+],
+"player_5f66c9|player_fab078": [
+5,
+0,
+0
+],
+"player_5f66c9|player_f071a0": [
+24,
+0,
+7
+],
+"player_5f66c9|player_a9f105": [
+13,
+0,
+2
+],
+"player_5f66c9|player_47d931": [
+5,
+0,
+0
+],
+"player_5f66c9|player_4ce6a3": [
+3,
+0,
+1
+],
+"player_5f66c9|player_dee8eb": [
+6,
+0,
+1
+],
+"player_5f66c9|player_a08f14": [
+5,
+0,
+0
+],
+"player_d87a6f|player_b3c967": [
+19,
+0,
+4
+],
+"player_d87a6f|player_3cfb43": [
+3,
+0,
+0
+],
+"player_d87a6f|player_22634b": [
+3,
+0,
+0
+],
+"player_d87a6f|player_b83f4a": [
+7,
+0,
+0
+],
+"player_d87a6f|player_3717b9": [
+3,
+0,
+0
+],
+"player_d87a6f|player_e76055": [
+5,
+0,
+0
+],
+"player_d87a6f|player_014f53": [
+9,
+0,
+3
+],
+"player_d87a6f|player_32f5f1": [
+6,
+0,
+0
+],
+"player_d87a6f|player_73a023": [
+3,
+0,
+0
+],
+"player_d87a6f|player_b05621": [
+16,
+0,
+0
+],
+"player_d87a6f|player_5e3e41": [
+3,
+0,
+0
+],
+"player_d87a6f|player_d5773e": [
+5,
+0,
+0
+],
+"player_d87a6f|player_d5f862": [
+3,
+0,
+0
+],
+"player_d87a6f|player_f6825c": [
+3,
+0,
+0
+],
+"player_d87a6f|player_8522db": [
+6,
+0,
+0
+],
+"player_d87a6f|player_d60129": [
+3,
+0,
+0
+],
+"player_d87a6f|player_6faae8": [
+4,
+0,
+0
+],
+"player_d87a6f|player_971fb8": [
+3,
+0,
+0
+],
+"player_d87a6f|player_0cba7c": [
+8,
+0,
+1
+],
+"player_d87a6f|player_93e5a2": [
+24,
+0,
+1
+],
+"player_d87a6f|player_791884": [
+5,
+0,
+0
+],
+"player_d87a6f|player_1d624c": [
+6,
+0,
+0
+],
+"player_d87a6f|player_26e57c": [
+3,
+0,
+0
+],
+"player_d87a6f|player_08641d": [
+25,
+0,
+1
+],
+"player_d87a6f|player_a5a619": [
+3,
+0,
+0
+],
+"player_d87a6f|player_a71523": [
+7,
+0,
+0
+],
+"player_d87a6f|player_39bbe5": [
+5,
+0,
+0
+],
+"player_d87a6f|player_8dca36": [
+45,
+0,
+3
+],
+"player_d87a6f|player_accce1": [
+3,
+0,
+0
+],
+"player_d87a6f|player_0c2b37": [
+5,
+0,
+0
+],
+"player_d87a6f|player_0c9014": [
+9,
+0,
+2
+],
+"player_d87a6f|player_d11ad8": [
+9,
+0,
+0
+],
+"player_d87a6f|player_6d7c87": [
+9,
+0,
+0
+],
+"player_d87a6f|player_60b121": [
+5,
+0,
+0
+],
+"player_d87a6f|player_c3c4db": [
+11,
+0,
+1
+],
+"player_d87a6f|player_bff214": [
+3,
+0,
+0
+],
+"player_d87a6f|player_b248d0": [
+17,
+0,
+4
+],
+"player_d87a6f|player_0b8d93": [
+4,
+0,
+0
+],
+"player_d87a6f|player_73e39f": [
+14,
+0,
+1
+],
+"player_d87a6f|player_bdf5be": [
+3,
+0,
+1
+],
+"player_d87a6f|player_0c3689": [
+5,
+0,
+0
+],
+"player_d87a6f|player_72bbf5": [
+16,
+0,
+3
+],
+"player_d87a6f|player_f89fe1": [
+3,
+0,
+0
+],
+"player_d87a6f|player_886477": [
+4,
+0,
+0
+],
+"player_d87a6f|player_3b536b": [
+4,
+0,
+0
+],
+"player_d87a6f|player_d25eb0": [
+4,
+0,
+0
+],
+"player_d87a6f|player_3d56fd": [
+3,
+0,
+1
+],
+"player_d87a6f|player_e57ee8": [
+4,
+0,
+0
+],
+"player_d87a6f|player_4cb9d8": [
+12,
+0,
+1
+],
+"player_d87a6f|player_7ca94a": [
+8,
+0,
+0
+],
+"player_d87a6f|player_da4e05": [
+12,
+0,
+1
+],
+"player_d87a6f|player_4d2642": [
+3,
+0,
+0
+],
+"player_d87a6f|player_008866": [
+3,
+0,
+0
+],
+"player_d87a6f|player_003793": [
+5,
+0,
+0
+],
+"player_d87a6f|player_610f1d": [
+3,
+0,
+0
+],
+"player_d87a6f|player_84651a": [
+3,
+0,
+1
+],
+"player_d87a6f|player_b76ff5": [
+8,
+0,
+0
+],
+"player_d87a6f|player_3cc5aa": [
+4,
+0,
+0
+],
+"player_d87a6f|player_6ed253": [
+3,
+0,
+0
+],
+"player_d87a6f|player_8f41e8": [
+3,
+0,
+2
+],
+"player_d87a6f|player_9b4d99": [
+21,
+1,
+3
+],
+"player_d87a6f|player_f545f8": [
+5,
+0,
+0
+],
+"player_d87a6f|player_2851dc": [
+4,
+0,
+0
+],
+"player_d87a6f|player_4049c1": [
+5,
+0,
+0
+],
+"player_d87a6f|player_0448e1": [
+8,
+0,
+0
+],
+"player_d87a6f|player_63db18": [
+16,
+0,
+2
+],
+"player_d87a6f|player_0c9a9c": [
+5,
+0,
+1
+],
+"player_d87a6f|player_a5105e": [
+6,
+0,
+1
+],
+"player_d87a6f|player_fcc6e5": [
+3,
+0,
+0
+],
+"player_d87a6f|player_f071a0": [
+112,
+1,
+14
+],
+"player_d87a6f|player_829a3d": [
+6,
+0,
+0
+],
+"player_d87a6f|player_25b65f": [
+12,
+0,
+0
+],
+"player_d87a6f|player_47908c": [
+15,
+0,
+1
+],
+"player_d87a6f|player_95d622": [
+13,
+1,
+0
+],
+"player_d87a6f|player_92f3be": [
+29,
+1,
+2
+],
+"player_d87a6f|player_a1c1cc": [
+16,
+0,
+6
+],
+"player_d87a6f|player_679e9f": [
+4,
+0,
+0
+],
+"player_d87a6f|player_f5d784": [
+24,
+0,
+2
+],
+"player_d87a6f|player_636db9": [
+3,
+0,
+0
+],
+"player_d87a6f|player_d84eee": [
+36,
+0,
+5
+],
+"player_d87a6f|player_529f8b": [
+5,
+0,
+0
+],
+"player_d87a6f|player_fb4a09": [
+7,
+0,
+0
+],
+"player_d87a6f|player_d5ddb2": [
+8,
+0,
+1
+],
+"player_d87a6f|player_b45f7f": [
+26,
+0,
+3
+],
+"player_d87a6f|player_2313cf": [
+3,
+0,
+0
+],
+"player_d87a6f|player_5f6d06": [
+6,
+1,
+0
+],
+"player_d87a6f|player_a9f105": [
+54,
+0,
+4
+],
+"player_d87a6f|player_c944df": [
+5,
+0,
+0
+],
+"player_d87a6f|player_31ea1e": [
+5,
+0,
+1
+],
+"player_d87a6f|player_68e4fb": [
+8,
+0,
+1
+],
+"player_d87a6f|player_c605e4": [
+5,
+0,
+0
+],
+"player_d87a6f|player_b05634": [
+4,
+0,
+0
+],
+"player_d87a6f|player_7c5824": [
+3,
+0,
+0
+],
+"player_d87a6f|player_74ac93": [
+11,
+0,
+1
+],
+"player_d87a6f|player_291e4e": [
+3,
+0,
+0
+],
+"player_d87a6f|player_503cea": [
+5,
+0,
+0
+],
+"player_d87a6f|player_ad32b3": [
+3,
+0,
+0
+],
+"player_d87a6f|player_045984": [
+5,
+0,
+0
+],
+"player_d87a6f|player_c0e6e7": [
+3,
+0,
+1
+],
+"player_d87a6f|player_4fbbb8": [
+12,
+0,
+2
+],
+"player_d87a6f|player_dc5c7a": [
+3,
+0,
+0
+],
+"player_d87a6f|player_cf18c2": [
+6,
+0,
+0
+],
+"player_d87a6f|player_190d92": [
+4,
+0,
+0
+],
+"player_d87a6f|player_44792b": [
+6,
+0,
+0
+],
+"player_d87a6f|player_e7629e": [
+4,
+0,
+0
+],
+"player_d87a6f|player_fa86f0": [
+3,
+0,
+0
+],
+"player_d87a6f|player_81d47c": [
+15,
+0,
+0
+],
+"player_d87a6f|player_00aad8": [
+6,
+1,
+0
+],
+"player_d87a6f|player_2e0b64": [
+5,
+0,
+0
+],
+"player_d87a6f|player_3379b0": [
+6,
+0,
+0
+],
+"player_d87a6f|player_bb70eb": [
+3,
+0,
+0
+],
+"player_d87a6f|player_bdce9c": [
+3,
+0,
+0
+],
+"player_d87a6f|player_4ce6a3": [
+4,
+0,
+0
+],
+"player_d87a6f|player_dee8eb": [
+17,
+1,
+5
+],
+"player_d87a6f|player_a85204": [
+3,
+0,
+0
+],
+"player_d87a6f|player_c81cba": [
+4,
+0,
+0
+],
+"player_d87a6f|player_a08f14": [
+12,
+0,
+0
+],
+"player_d87a6f|player_2cd187": [
+7,
+0,
+3
+],
+"player_d87a6f|player_aa68c4": [
+4,
+0,
+0
+],
+"player_d87a6f|player_bb783a": [
+6,
+0,
+0
+],
+"player_d87a6f|player_9f2d8c": [
+7,
+0,
+1
+],
+"player_b441ed|player_b3c967": [
+3,
+0,
+0
+],
+"player_b441ed|player_93e5a2": [
+6,
+0,
+2
+],
+"player_b441ed|player_08641d": [
+3,
+0,
+0
+],
+"player_b441ed|player_60bb36": [
+3,
+0,
+0
+],
+"player_b441ed|player_8dca36": [
+3,
+0,
+0
+],
+"player_b441ed|player_6d7c87": [
+4,
+0,
+0
+],
+"player_b441ed|player_72bbf5": [
+5,
+0,
+1
+],
+"player_b441ed|player_c7b1e4": [
+5,
+0,
+0
+],
+"player_b441ed|player_9b4d99": [
+3,
+0,
+0
+],
+"player_b441ed|player_f071a0": [
+19,
+0,
+1
+],
+"player_b441ed|player_92f3be": [
+4,
+0,
+0
+],
+"player_b441ed|player_d84eee": [
+3,
+0,
+0
+],
+"player_b441ed|player_b45f7f": [
+5,
+0,
+0
+],
+"player_b441ed|player_5f6d06": [
+3,
+0,
+0
+],
+"player_b441ed|player_a9f105": [
+9,
+0,
+0
+],
+"player_b441ed|player_dee8eb": [
+4,
+0,
+1
+],
+"player_b441ed|player_a08f14": [
+4,
+0,
+0
+],
+"player_b441ed|player_bb783a": [
+3,
+0,
+0
+],
+"player_632911|player_93e5a2": [
+4,
+0,
+2
+],
+"player_632911|player_8dca36": [
+6,
+0,
+2
+],
+"player_632911|player_72bbf5": [
+5,
+0,
+3
+],
+"player_632911|player_9b4d99": [
+5,
+1,
+1
+],
+"player_632911|player_f071a0": [
+4,
+0,
+1
+],
+"player_632911|player_92f3be": [
+6,
+1,
+1
+],
+"player_632911|player_a9f105": [
+4,
+1,
+0
+],
+"player_7cb19a|player_b3c967": [
+6,
+0,
+0
+],
+"player_7cb19a|player_b83f4a": [
+4,
+0,
+1
+],
+"player_7cb19a|player_b05621": [
+3,
+0,
+0
+],
+"player_7cb19a|player_24c732": [
+3,
+0,
+0
+],
+"player_7cb19a|player_f06a1e": [
+3,
+0,
+0
+],
+"player_7cb19a|player_8d2c05": [
+7,
+0,
+3
+],
+"player_7cb19a|player_f6825c": [
+5,
+0,
+1
+],
+"player_7cb19a|player_4f5bfc": [
+3,
+0,
+0
+],
+"player_7cb19a|player_8522db": [
+5,
+0,
+0
+],
+"player_7cb19a|player_93e5a2": [
+20,
+0,
+2
+],
+"player_7cb19a|player_791884": [
+3,
+0,
+0
+],
+"player_7cb19a|player_338059": [
+4,
+0,
+0
+],
+"player_7cb19a|player_1d624c": [
+11,
+0,
+2
+],
+"player_7cb19a|player_26e57c": [
+9,
+0,
+1
+],
+"player_7cb19a|player_08641d": [
+9,
+0,
+0
+],
+"player_7cb19a|player_712cee": [
+3,
+1,
+0
+],
+"player_7cb19a|player_c191e1": [
+3,
+0,
+0
+],
+"player_7cb19a|player_a71523": [
+11,
+0,
+3
+],
+"player_7cb19a|player_60bb36": [
+5,
+0,
+1
+],
+"player_7cb19a|player_39bbe5": [
+7,
+0,
+1
+],
+"player_7cb19a|player_7b18c9": [
+5,
+0,
+0
+],
+"player_7cb19a|player_8dca36": [
+19,
+0,
+4
+],
+"player_7cb19a|player_0c2b37": [
+7,
+0,
+0
+],
+"player_7cb19a|player_0c9014": [
+6,
+0,
+0
+],
+"player_7cb19a|player_d11ad8": [
+3,
+0,
+0
+],
+"player_7cb19a|player_6d7c87": [
+3,
+0,
+0
+],
+"player_7cb19a|player_60b121": [
+3,
+0,
+2
+],
+"player_7cb19a|player_c3c4db": [
+3,
+0,
+0
+],
+"player_7cb19a|player_b248d0": [
+13,
+0,
+3
+],
+"player_7cb19a|player_0b8d93": [
+3,
+0,
+0
+],
+"player_7cb19a|player_73e39f": [
+3,
+0,
+1
+],
+"player_7cb19a|player_72bbf5": [
+9,
+0,
+1
+],
+"player_7cb19a|player_f89fe1": [
+3,
+0,
+1
+],
+"player_7cb19a|player_e57ee8": [
+6,
+0,
+1
+],
+"player_7cb19a|player_27d760": [
+4,
+0,
+0
+],
+"player_7cb19a|player_4cb9d8": [
+12,
+0,
+0
+],
+"player_7cb19a|player_7ca94a": [
+4,
+0,
+0
+],
+"player_7cb19a|player_da4e05": [
+9,
+0,
+1
+],
+"player_7cb19a|player_008866": [
+7,
+0,
+0
+],
+"player_7cb19a|player_84651a": [
+5,
+0,
+0
+],
+"player_7cb19a|player_c7b1e4": [
+3,
+0,
+1
+],
+"player_7cb19a|player_9b4d99": [
+22,
+1,
+6
+],
+"player_7cb19a|player_2851dc": [
+4,
+0,
+0
+],
+"player_7cb19a|player_0448e1": [
+5,
+0,
+0
+],
+"player_7cb19a|player_63db18": [
+13,
+0,
+0
+],
+"player_7cb19a|player_ea9551": [
+8,
+0,
+0
+],
+"player_7cb19a|player_a5105e": [
+7,
+0,
+2
+],
+"player_7cb19a|player_f071a0": [
+29,
+1,
+4
+],
+"player_7cb19a|player_829a3d": [
+4,
+0,
+0
+],
+"player_7cb19a|player_25b65f": [
+5,
+0,
+0
+],
+"player_7cb19a|player_47908c": [
+11,
+0,
+0
+],
+"player_7cb19a|player_95d622": [
+8,
+0,
+0
+],
+"player_7cb19a|player_92f3be": [
+11,
+1,
+2
+],
+"player_7cb19a|player_679e9f": [
+8,
+1,
+0
+],
+"player_7cb19a|player_f5d784": [
+5,
+0,
+1
+],
+"player_7cb19a|player_636db9": [
+3,
+0,
+1
+],
+"player_7cb19a|player_742631": [
+5,
+0,
+0
+],
+"player_7cb19a|player_d84eee": [
+16,
+0,
+5
+],
+"player_7cb19a|player_529f8b": [
+5,
+0,
+0
+],
+"player_7cb19a|player_d5ddb2": [
+4,
+0,
+0
+],
+"player_7cb19a|player_b45f7f": [
+15,
+0,
+4
+],
+"player_7cb19a|player_2313cf": [
+4,
+0,
+0
+],
+"player_7cb19a|player_6da252": [
+4,
+0,
+0
+],
+"player_7cb19a|player_a9f105": [
+28,
+0,
+5
+],
+"player_7cb19a|player_4bff10": [
+5,
+0,
+0
+],
+"player_7cb19a|player_c944df": [
+8,
+0,
+0
+],
+"player_7cb19a|player_31ea1e": [
+9,
+0,
+1
+],
+"player_7cb19a|player_68e4fb": [
+4,
+0,
+0
+],
+"player_7cb19a|player_c42172": [
+3,
+0,
+0
+],
+"player_7cb19a|player_74ac93": [
+3,
+0,
+0
+],
+"player_7cb19a|player_045984": [
+6,
+0,
+0
+],
+"player_7cb19a|player_c0e6e7": [
+3,
+0,
+1
+],
+"player_7cb19a|player_177c62": [
+4,
+0,
+0
+],
+"player_7cb19a|player_4fbbb8": [
+4,
+0,
+1
+],
+"player_7cb19a|player_44792b": [
+4,
+0,
+0
+],
+"player_7cb19a|player_bb16f6": [
+4,
+0,
+0
+],
+"player_7cb19a|player_81d47c": [
+5,
+0,
+0
+],
+"player_7cb19a|player_2aebe2": [
+4,
+0,
+0
+],
+"player_7cb19a|player_00aad8": [
+4,
+0,
+0
+],
+"player_7cb19a|player_2e0b64": [
+5,
+0,
+0
+],
+"player_7cb19a|player_3379b0": [
+7,
+0,
+0
+],
+"player_7cb19a|player_dee8eb": [
+11,
+0,
+3
+],
+"player_7cb19a|player_a85204": [
+4,
+1,
+0
+],
+"player_7cb19a|player_c81cba": [
+3,
+0,
+0
+],
+"player_7cb19a|player_a08f14": [
+10,
+0,
+1
+],
+"player_7cb19a|player_2cd187": [
+5,
+0,
+1
+],
+"player_7cb19a|player_aa68c4": [
+5,
+0,
+0
+],
+"player_7cb19a|player_bb783a": [
+6,
+0,
+2
+],
+"player_7cb19a|player_74e01d": [
+3,
+0,
+0
+],
+"L|player_b3c967": [
+3,
+0,
+0
+],
+"L|player_e76055": [
+3,
+0,
+0
+],
+"L|player_b05621": [
+4,
+0,
+0
+],
+"L|player_801b5a": [
+3,
+0,
+0
+],
+"L|player_93e5a2": [
+5,
+0,
+1
+],
+"L|player_6d7c87": [
+6,
+0,
+0
+],
+"L|player_c3c4db": [
+9,
+0,
+0
+],
+"L|player_72bbf5": [
+6,
+0,
+0
+],
+"L|player_9b4d99": [
+4,
+0,
+0
+],
+"L|player_63db18": [
+4,
+1,
+0
+],
+"L|player_f071a0": [
+8,
+0,
+2
+],
+"L|player_92f3be": [
+6,
+0,
+0
+],
+"L|player_f5d784": [
+5,
+0,
+0
+],
+"L|player_b45f7f": [
+3,
+0,
+0
+],
+"L|player_a9f105": [
+10,
+0,
+1
+],
+"L|player_31ea1e": [
+3,
+0,
+0
+],
+"L|player_74ac93": [
+4,
+0,
+1
+],
+"L|player_045984": [
+5,
+0,
+0
+],
+"L|player_a08f14": [
+5,
+0,
+0
+],
+"McRoodyPoo|player_b3c967": [
+7,
+0,
+4
+],
+"McRoodyPoo|player_b05621": [
+8,
+0,
+2
+],
+"McRoodyPoo|player_93e5a2": [
+59,
+0,
+25
+],
+"McRoodyPoo|player_08641d": [
+37,
+2,
+0
+],
+"McRoodyPoo|player_8dca36": [
+121,
+1,
+52
+],
+"McRoodyPoo|player_0c9014": [
+3,
+0,
+0
+],
+"McRoodyPoo|player_6d7c87": [
+83,
+5,
+6
+],
+"McRoodyPoo|player_72bbf5": [
+105,
+0,
+48
+],
+"McRoodyPoo|player_b76ff5": [
+3,
+0,
+1
+],
+"McRoodyPoo|player_9b4d99": [
+89,
+0,
+36
+],
+"McRoodyPoo|player_63db18": [
+49,
+0,
+4
+],
+"McRoodyPoo|player_0c9a9c": [
+3,
+0,
+1
+],
+"McRoodyPoo|player_f071a0": [
+205,
+1,
+62
+],
+"McRoodyPoo|player_95d622": [
+4,
+0,
+0
+],
+"McRoodyPoo|player_92f3be": [
+109,
+4,
+5
+],
+"McRoodyPoo|player_d84eee": [
+6,
+0,
+0
+],
+"McRoodyPoo|player_b45f7f": [
+5,
+0,
+0
+],
+"McRoodyPoo|player_a9f105": [
+179,
+1,
+72
+],
+"McRoodyPoo|player_c944df": [
+4,
+0,
+0
+],
+"McRoodyPoo|player_045984": [
+3,
+0,
+0
+],
+"McRoodyPoo|player_4fbbb8": [
+4,
+0,
+1
+],
+"McRoodyPoo|player_dee8eb": [
+65,
+0,
+23
+],
+"McRoodyPoo|player_a08f14": [
+45,
+2,
+3
+],
+"McRoodyPoo|player_2cd187": [
+6,
+0,
+1
+],
+"player_cd98d2|player_b83f4a": [
+6,
+0,
+0
+],
+"player_cd98d2|player_b05621": [
+20,
+0,
+8
+],
+"player_cd98d2|player_93e5a2": [
+8,
+0,
+1
+],
+"player_cd98d2|player_08641d": [
+17,
+0,
+0
+],
+"player_cd98d2|player_8dca36": [
+14,
+0,
+3
+],
+"player_cd98d2|player_6d7c87": [
+5,
+0,
+0
+],
+"player_cd98d2|player_9b4d99": [
+3,
+0,
+1
+],
+"player_cd98d2|player_63db18": [
+3,
+0,
+0
+],
+"player_cd98d2|player_f071a0": [
+47,
+0,
+10
+],
+"player_cd98d2|player_92f3be": [
+7,
+0,
+0
+],
+"player_cd98d2|player_a9f105": [
+18,
+0,
+3
+],
+"player_cd98d2|player_dee8eb": [
+10,
+0,
+1
+],
+"player_cd98d2|player_a08f14": [
+6,
+0,
+0
+],
+"player_783173|player_b3c967": [
+20,
+0,
+6
+],
+"player_783173|player_b83f4a": [
+16,
+0,
+0
+],
+"player_783173|player_32f5f1": [
+5,
+0,
+0
+],
+"player_783173|player_b05621": [
+54,
+0,
+9
+],
+"player_783173|player_02c67e": [
+3,
+0,
+0
+],
+"player_783173|player_542254": [
+11,
+0,
+0
+],
+"player_783173|player_053224": [
+3,
+0,
+0
+],
+"player_783173|player_512d93": [
+18,
+0,
+0
+],
+"player_783173|player_42c5bc": [
+11,
+0,
+0
+],
+"player_783173|player_7a7bd4": [
+3,
+0,
+0
+],
+"player_783173|player_8d2c05": [
+4,
+0,
+0
+],
+"player_783173|player_8522db": [
+3,
+0,
+0
+],
+"player_783173|player_6faae8": [
+8,
+1,
+0
+],
+"player_783173|player_971fb8": [
+3,
+0,
+1
+],
+"player_783173|player_92dbed": [
+4,
+0,
+0
+],
+"player_783173|player_34563a": [
+3,
+0,
+0
+],
+"player_783173|player_dd4d76": [
+11,
+0,
+0
+],
+"player_783173|player_91ccc2": [
+4,
+0,
+2
+],
+"player_783173|player_93e5a2": [
+46,
+0,
+10
+],
+"player_783173|player_338059": [
+4,
+0,
+0
+],
+"player_783173|player_1d624c": [
+3,
+0,
+0
+],
+"player_783173|player_08641d": [
+105,
+9,
+1
+],
+"player_783173|player_7b90b1": [
+4,
+0,
+0
+],
+"player_783173|player_a5a619": [
+15,
+0,
+0
+],
+"player_783173|player_712cee": [
+6,
+0,
+0
+],
+"player_783173|player_c191e1": [
+6,
+0,
+0
+],
+"player_783173|player_a71523": [
+8,
+0,
+2
+],
+"player_783173|player_a3a507": [
+4,
+0,
+0
+],
+"player_783173|player_39bbe5": [
+17,
+0,
+1
+],
+"player_783173|player_7b18c9": [
+10,
+0,
+0
+],
+"player_783173|player_8dca36": [
+22,
+0,
+0
+],
+"player_783173|player_6d7c87": [
+33,
+2,
+1
+],
+"player_783173|player_e878e1": [
+3,
+0,
+0
+],
+"player_783173|player_c3c4db": [
+6,
+0,
+1
+],
+"player_783173|player_bff214": [
+3,
+0,
+0
+],
+"player_783173|player_b248d0": [
+3,
+0,
+1
+],
+"player_783173|player_0b8d93": [
+3,
+0,
+0
+],
+"player_783173|player_73e39f": [
+8,
+0,
+2
+],
+"player_783173|player_72bbf5": [
+94,
+0,
+16
+],
+"player_783173|player_3b1a02": [
+7,
+0,
+0
+],
+"player_783173|player_741055": [
+11,
+0,
+0
+],
+"player_783173|player_f89fe1": [
+18,
+1,
+1
+],
+"player_783173|player_86c5f4": [
+7,
+0,
+0
+],
+"player_783173|player_51dafc": [
+3,
+0,
+0
+],
+"player_783173|player_2294f9": [
+4,
+0,
+0
+],
+"player_783173|player_886477": [
+3,
+0,
+0
+],
+"player_783173|player_adc18c": [
+11,
+0,
+0
+],
+"player_783173|player_e57ee8": [
+6,
+0,
+0
+],
+"player_783173|player_f9f6d7": [
+8,
+0,
+0
+],
+"player_783173|player_c8add2": [
+3,
+0,
+0
+],
+"player_783173|player_da4e05": [
+4,
+0,
+0
+],
+"player_783173|player_008866": [
+8,
+0,
+0
+],
+"player_783173|player_dd83e0": [
+8,
+0,
+0
+],
+"player_783173|player_c7b1e4": [
+6,
+0,
+2
+],
+"player_783173|player_9b4d99": [
+30,
+0,
+6
+],
+"player_783173|player_0448e1": [
+4,
+0,
+0
+],
+"player_783173|player_63db18": [
+133,
+6,
+3
+],
+"player_783173|player_a59651": [
+5,
+0,
+1
+],
+"player_783173|player_fab078": [
+9,
+0,
+0
+],
+"player_783173|player_0c9a9c": [
+11,
+0,
+1
+],
+"player_783173|player_ea9551": [
+14,
+0,
+0
+],
+"player_783173|player_a5105e": [
+13,
+0,
+3
+],
+"player_783173|player_227971": [
+7,
+3,
+0
+],
+"player_783173|player_fcc6e5": [
+7,
+0,
+2
+],
+"player_783173|player_8a8ce3": [
+7,
+0,
+0
+],
+"player_783173|player_f071a0": [
+53,
+0,
+10
+],
+"player_783173|player_25b65f": [
+4,
+0,
+0
+],
+"player_783173|player_92f3be": [
+59,
+3,
+0
+],
+"player_783173|player_f5d784": [
+5,
+0,
+2
+],
+"player_783173|player_742631": [
+8,
+0,
+1
+],
+"player_783173|player_d84eee": [
+8,
+0,
+0
+],
+"player_783173|player_d5ddb2": [
+4,
+0,
+0
+],
+"player_783173|player_b45f7f": [
+4,
+0,
+0
+],
+"player_783173|player_5f6d06": [
+5,
+0,
+0
+],
+"player_783173|player_a9f105": [
+205,
+2,
+33
+],
+"player_783173|player_4bff10": [
+8,
+0,
+0
+],
+"player_783173|player_c944df": [
+10,
+0,
+0
+],
+"player_783173|player_31ea1e": [
+11,
+0,
+1
+],
+"player_783173|player_68e4fb": [
+9,
+0,
+0
+],
+"player_783173|player_7c5824": [
+3,
+0,
+0
+],
+"player_783173|player_fd2e4a": [
+6,
+0,
+2
+],
+"player_783173|player_47d931": [
+4,
+0,
+0
+],
+"player_783173|player_045984": [
+11,
+2,
+0
+],
+"player_783173|player_177c62": [
+7,
+0,
+2
+],
+"player_783173|player_d7a826": [
+6,
+0,
+0
+],
+"player_783173|player_44792b": [
+15,
+0,
+0
+],
+"player_783173|player_e62b06": [
+6,
+0,
+2
+],
+"player_783173|player_bb16f6": [
+3,
+0,
+0
+],
+"player_783173|player_2aebe2": [
+6,
+0,
+0
+],
+"player_783173|player_2e0b64": [
+3,
+0,
+0
+],
+"player_783173|player_3379b0": [
+11,
+0,
+0
+],
+"player_783173|player_dee8eb": [
+38,
+0,
+11
+],
+"player_783173|player_fe1a22": [
+3,
+0,
+0
+],
+"player_783173|player_a85204": [
+4,
+0,
+0
+],
+"player_783173|player_a08f14": [
+88,
+5,
+1
+],
+"player_783173|player_e096cf": [
+4,
+0,
+0
+],
+"player_783173|player_ace1f2": [
+5,
+0,
+1
+],
+"player_783173|player_2cd187": [
+6,
+0,
+0
+],
+"player_783173|player_aa68c4": [
+12,
+1,
+0
+],
+"player_783173|player_bb783a": [
+6,
+0,
+0
+],
+"player_783173|player_74e01d": [
+6,
+0,
+0
+],
+"player_783173|player_9f2d8c": [
+4,
+0,
+2
+],
+"player_928069|player_b3c967": [
+3,
+0,
+1
+],
+"player_928069|player_014f53": [
+3,
+0,
+0
+],
+"player_928069|player_32f5f1": [
+7,
+0,
+1
+],
+"player_928069|far:roll_away>roll_side>atk": [
+3,
+0,
+0
+],
+"player_928069|player_8d2c05": [
+4,
+0,
+0
+],
+"player_928069|player_f6825c": [
+3,
+0,
+0
+],
+"player_928069|player_d60129": [
+3,
+0,
+0
+],
+"player_928069|player_01fe97": [
+3,
+0,
+0
+],
+"player_928069|player_93e5a2": [
+5,
+0,
+1
+],
+"player_928069|player_08641d": [
+4,
+0,
+0
+],
+"player_928069|player_a71523": [
+6,
+0,
+1
+],
+"player_928069|player_39bbe5": [
+5,
+0,
+1
+],
+"player_928069|player_8dca36": [
+18,
+0,
+0
+],
+"player_928069|player_0c2b37": [
+4,
+0,
+0
+],
+"player_928069|player_0c9014": [
+3,
+1,
+0
+],
+"player_928069|player_6d7c87": [
+11,
+0,
+0
+],
+"player_928069|player_c3c4db": [
+8,
+0,
+0
+],
+"player_928069|player_b2686b": [
+4,
+0,
+0
+],
+"player_928069|player_b248d0": [
+7,
+0,
+0
+],
+"player_928069|player_73e39f": [
+9,
+0,
+4
+],
+"player_928069|player_72bbf5": [
+9,
+0,
+2
+],
+"player_928069|player_886477": [
+4,
+0,
+1
+],
+"player_928069|player_adc18c": [
+5,
+1,
+0
+],
+"player_928069|player_719d61": [
+3,
+0,
+1
+],
+"player_928069|player_4cb9d8": [
+10,
+0,
+1
+],
+"player_928069|player_008866": [
+4,
+0,
+0
+],
+"player_928069|player_b76ff5": [
+7,
+0,
+0
+],
+"player_928069|player_219329": [
+8,
+0,
+0
+],
+"player_928069|player_dd83e0": [
+3,
+0,
+0
+],
+"player_928069|player_606cdf": [
+3,
+0,
+0
+],
+"player_928069|player_030ff1": [
+3,
+0,
+0
+],
+"player_928069|player_9b4d99": [
+17,
+0,
+2
+],
+"player_928069|player_a59651": [
+3,
+0,
+2
+],
+"player_928069|player_bc693b": [
+3,
+0,
+0
+],
+"player_928069|player_ea9551": [
+6,
+0,
+0
+],
+"player_928069|player_a5105e": [
+10,
+0,
+1
+],
+"player_928069|player_fcc6e5": [
+4,
+0,
+3
+],
+"player_928069|player_0b4eaf": [
+3,
+0,
+0
+],
+"player_928069|player_f071a0": [
+30,
+0,
+5
+],
+"player_928069|player_25b65f": [
+6,
+0,
+0
+],
+"player_928069|player_47908c": [
+10,
+0,
+0
+],
+"player_928069|player_95d622": [
+4,
+0,
+0
+],
+"player_928069|player_92f3be": [
+13,
+0,
+0
+],
+"player_928069|player_f5d784": [
+12,
+0,
+1
+],
+"player_928069|player_742631": [
+6,
+0,
+1
+],
+"player_928069|player_d84eee": [
+14,
+0,
+2
+],
+"player_928069|player_d5ddb2": [
+4,
+1,
+0
+],
+"player_928069|player_b45f7f": [
+5,
+0,
+0
+],
+"player_928069|player_5f6d06": [
+3,
+0,
+0
+],
+"player_928069|player_a9f105": [
+26,
+0,
+2
+],
+"player_928069|player_4bff10": [
+3,
+0,
+0
+],
+"player_928069|player_c944df": [
+4,
+0,
+0
+],
+"player_928069|player_31ea1e": [
+4,
+0,
+0
+],
+"player_928069|player_74ac93": [
+4,
+0,
+0
+],
+"player_928069|player_291e4e": [
+3,
+0,
+0
+],
+"player_928069|player_503cea": [
+4,
+0,
+0
+],
+"player_928069|player_177c62": [
+3,
+0,
+0
+],
+"player_928069|player_c15740": [
+3,
+0,
+0
+],
+"player_928069|player_4fbbb8": [
+3,
+0,
+1
+],
+"player_928069|player_190d92": [
+3,
+0,
+0
+],
+"player_928069|player_2aebe2": [
+7,
+0,
+0
+],
+"player_928069|player_00aad8": [
+5,
+0,
+0
+],
+"player_928069|player_dee8eb": [
+16,
+0,
+3
+],
+"player_928069|player_a85204": [
+4,
+0,
+0
+],
+"player_928069|player_a08f14": [
+7,
+1,
+0
+],
+"player_928069|player_2cd187": [
+3,
+0,
+1
+],
+"player_928069|player_aa68c4": [
+3,
+0,
+0
+],
+"player_6c42f0|player_b3c967": [
+149,
+0,
+21
+],
+"player_6c42f0|player_22634b": [
+5,
+0,
+0
+],
+"player_6c42f0|player_b83f4a": [
+91,
+1,
+3
+],
+"player_6c42f0|player_8f0868": [
+6,
+0,
+0
+],
+"player_6c42f0|player_e76055": [
+7,
+0,
+1
+],
+"player_6c42f0|player_615013": [
+3,
+0,
+0
+],
+"player_6c42f0|player_32f5f1": [
+20,
+0,
+1
+],
+"player_6c42f0|player_73a023": [
+6,
+0,
+1
+],
+"player_6c42f0|player_b05621": [
+203,
+0,
+30
+],
+"player_6c42f0|player_02c67e": [
+21,
+0,
+0
+],
+"player_6c42f0|player_542254": [
+7,
+0,
+0
+],
+"player_6c42f0|player_053224": [
+11,
+0,
+0
+],
+"player_6c42f0|player_512d93": [
+16,
+0,
+0
+],
+"player_6c42f0|player_a37626": [
+4,
+0,
+0
+],
+"player_6c42f0|player_00b6e5": [
+11,
+0,
+0
+],
+"player_6c42f0|far:backstep>backstep>still": [
+3,
+0,
+0
+],
+"player_6c42f0|player_24c732": [
+4,
+0,
+1
+],
+"player_6c42f0|player_42c5bc": [
+15,
+0,
+0
+],
+"player_6c42f0|player_7a7bd4": [
+5,
+0,
+0
+],
+"player_6c42f0|player_d5f862": [
+3,
+0,
+0
+],
+"player_6c42f0|player_f6825c": [
+5,
+0,
+1
+],
+"player_6c42f0|player_6faae8": [
+10,
+0,
+0
+],
+"player_6c42f0|player_971fb8": [
+5,
+0,
+0
+],
+"player_6c42f0|player_1a5b71": [
+4,
+0,
+1
+],
+"player_6c42f0|player_0cba7c": [
+9,
+0,
+2
+],
+"player_6c42f0|player_34563a": [
+8,
+0,
+0
+],
+"player_6c42f0|player_dd4d76": [
+15,
+0,
+0
+],
+"player_6c42f0|player_f424a1": [
+5,
+0,
+1
+],
+"player_6c42f0|player_91ccc2": [
+6,
+0,
+2
+],
+"player_6c42f0|far:roll_side>still>roll_away": [
+3,
+0,
+1
+],
+"player_6c42f0|player_40047d": [
+4,
+0,
+0
+],
+"player_6c42f0|player_621ab2": [
+7,
+0,
+0
+],
+"player_6c42f0|player_93e5a2": [
+117,
+0,
+22
+],
+"player_6c42f0|player_791884": [
+3,
+0,
+0
+],
+"player_6c42f0|player_338059": [
+6,
+0,
+0
+],
+"player_6c42f0|player_1d624c": [
+9,
+0,
+1
+],
+"player_6c42f0|player_26e57c": [
+11,
+0,
+0
+],
+"player_6c42f0|player_08641d": [
+197,
+1,
+2
+],
+"player_6c42f0|player_7b90b1": [
+16,
+0,
+3
+],
+"player_6c42f0|player_ded5ad": [
+7,
+0,
+0
+],
+"player_6c42f0|player_a5a619": [
+33,
+0,
+1
+],
+"player_6c42f0|player_712cee": [
+8,
+0,
+2
+],
+"player_6c42f0|player_c191e1": [
+8,
+0,
+0
+],
+"player_6c42f0|player_a71523": [
+18,
+0,
+1
+],
+"player_6c42f0|player_61fe0e": [
+3,
+0,
+0
+],
+"player_6c42f0|player_d0e516": [
+4,
+0,
+0
+],
+"player_6c42f0|player_60bb36": [
+11,
+0,
+0
+],
+"player_6c42f0|player_39bbe5": [
+22,
+0,
+0
+],
+"player_6c42f0|player_039dd0": [
+4,
+0,
+0
+],
+"player_6c42f0|player_f72913": [
+5,
+0,
+0
+],
+"player_6c42f0|player_7b18c9": [
+17,
+0,
+0
+],
+"player_6c42f0|player_8dca36": [
+141,
+0,
+22
+],
+"player_6c42f0|player_0c2b37": [
+8,
+0,
+0
+],
+"player_6c42f0|player_d11ad8": [
+5,
+0,
+1
+],
+"player_6c42f0|player_6d7c87": [
+92,
+2,
+3
+],
+"player_6c42f0|player_60b121": [
+6,
+0,
+2
+],
+"player_6c42f0|player_e878e1": [
+4,
+0,
+0
+],
+"player_6c42f0|player_c3c4db": [
+26,
+0,
+11
+],
+"player_6c42f0|player_bff214": [
+5,
+0,
+0
+],
+"player_6c42f0|player_b248d0": [
+13,
+0,
+4
+],
+"player_6c42f0|player_73e39f": [
+27,
+0,
+3
+],
+"player_6c42f0|player_643cc7": [
+5,
+0,
+1
+],
+"player_6c42f0|player_0c3689": [
+6,
+0,
+0
+],
+"player_6c42f0|player_72bbf5": [
+205,
+0,
+40
+],
+"player_6c42f0|player_3b1a02": [
+16,
+0,
+0
+],
+"player_6c42f0|player_741055": [
+13,
+0,
+0
+],
+"player_6c42f0|player_f89fe1": [
+10,
+0,
+0
+],
+"player_6c42f0|player_86c5f4": [
+27,
+0,
+0
+],
+"player_6c42f0|player_51dafc": [
+4,
+0,
+0
+],
+"player_6c42f0|player_d052d8": [
+8,
+0,
+0
+],
+"player_6c42f0|player_9aef1f": [
+4,
+0,
+1
+],
+"player_6c42f0|player_2294f9": [
+7,
+0,
+0
+],
+"player_6c42f0|player_886477": [
+14,
+0,
+1
+],
+"player_6c42f0|player_5144a0": [
+4,
+0,
+1
+],
+"player_6c42f0|player_3d56fd": [
+5,
+0,
+1
+],
+"player_6c42f0|player_adc18c": [
+12,
+1,
+0
+],
+"player_6c42f0|mid:roll_away>backstep>atk": [
+3,
+0,
+0
+],
+"player_6c42f0|player_719d61": [
+3,
+0,
+1
+],
+"player_6c42f0|player_e57ee8": [
+12,
+0,
+2
+],
+"player_6c42f0|player_2c4e7e": [
+3,
+0,
+1
+],
+"player_6c42f0|player_27d760": [
+4,
+0,
+0
+],
+"player_6c42f0|player_c8add2": [
+5,
+0,
+0
+],
+"player_6c42f0|player_4cb9d8": [
+17,
+0,
+2
+],
+"player_6c42f0|player_7ca94a": [
+3,
+0,
+0
+],
+"player_6c42f0|player_da4e05": [
+3,
+0,
+0
+],
+"player_6c42f0|player_008866": [
+4,
+1,
+0
+],
+"player_6c42f0|player_84651a": [
+11,
+0,
+2
+],
+"player_6c42f0|player_f420ae": [
+5,
+0,
+0
+],
+"player_6c42f0|player_c73202": [
+3,
+0,
+0
+],
+"player_6c42f0|player_b76ff5": [
+11,
+0,
+3
+],
+"player_6c42f0|player_1ab6eb": [
+4,
+0,
+0
+],
+"player_6c42f0|player_3cc5aa": [
+9,
+0,
+1
+],
+"player_6c42f0|player_6ed253": [
+4,
+0,
+1
+],
+"player_6c42f0|player_219329": [
+21,
+0,
+0
+],
+"player_6c42f0|player_dd83e0": [
+28,
+0,
+1
+],
+"player_6c42f0|mid:roll_side>backstep>still": [
+3,
+0,
+0
+],
+"player_6c42f0|mid:roll_side>roll_away>still": [
+3,
+0,
+0
+],
+"player_6c42f0|player_606cdf": [
+5,
+0,
+0
+],
+"player_6c42f0|player_c7b1e4": [
+13,
+0,
+2
+],
+"player_6c42f0|player_5821ce": [
+3,
+0,
+0
+],
+"player_6c42f0|player_f75974": [
+3,
+0,
+0
+],
+"player_6c42f0|player_030ff1": [
+6,
+0,
+0
+],
+"player_6c42f0|player_9b4d99": [
+99,
+0,
+21
+],
+"player_6c42f0|player_2851dc": [
+11,
+0,
+0
+],
+"player_6c42f0|player_4049c1": [
+6,
+0,
+1
+],
+"player_6c42f0|player_0448e1": [
+8,
+0,
+0
+],
+"player_6c42f0|player_63db18": [
+198,
+1,
+5
+],
+"player_6c42f0|player_a59651": [
+13,
+0,
+4
+],
+"player_6c42f0|player_fab078": [
+12,
+0,
+0
+],
+"player_6c42f0|player_0c9a9c": [
+11,
+0,
+1
+],
+"player_6c42f0|player_ea9551": [
+15,
+1,
+0
+],
+"player_6c42f0|player_a5105e": [
+8,
+0,
+2
+],
+"player_6c42f0|player_227971": [
+7,
+0,
+0
+],
+"player_6c42f0|player_fcc6e5": [
+18,
+0,
+3
+],
+"player_6c42f0|player_0b4eaf": [
+3,
+0,
+0
+],
+"player_6c42f0|player_8a8ce3": [
+5,
+0,
+0
+],
+"player_6c42f0|player_f071a0": [
+234,
+0,
+38
+],
+"player_6c42f0|player_829a3d": [
+6,
+0,
+1
+],
+"player_6c42f0|player_25b65f": [
+18,
+0,
+0
+],
+"player_6c42f0|player_47908c": [
+6,
+0,
+0
+],
+"player_6c42f0|player_95d622": [
+6,
+0,
+0
+],
+"player_6c42f0|player_92f3be": [
+205,
+8,
+2
+],
+"player_6c42f0|player_a1c1cc": [
+10,
+0,
+2
+],
+"player_6c42f0|player_679e9f": [
+10,
+1,
+0
+],
+"player_6c42f0|player_f5d784": [
+35,
+0,
+15
+],
+"player_6c42f0|player_f39d62": [
+3,
+0,
+0
+],
+"player_6c42f0|player_742631": [
+12,
+1,
+0
+],
+"player_6c42f0|player_d84eee": [
+18,
+0,
+8
+],
+"player_6c42f0|player_d5ddb2": [
+10,
+0,
+0
+],
+"player_6c42f0|player_b45f7f": [
+27,
+0,
+5
+],
+"player_6c42f0|player_e0e436": [
+3,
+0,
+0
+],
+"player_6c42f0|player_5f6d06": [
+9,
+0,
+0
+],
+"player_6c42f0|player_a9f105": [
+551,
+0,
+82
+],
+"player_6c42f0|player_4bff10": [
+38,
+0,
+0
+],
+"player_6c42f0|player_c944df": [
+25,
+0,
+0
+],
+"player_6c42f0|player_31ea1e": [
+23,
+1,
+0
+],
+"player_6c42f0|player_68e4fb": [
+23,
+0,
+0
+],
+"player_6c42f0|player_c605e4": [
+4,
+0,
+1
+],
+"player_6c42f0|player_e1e789": [
+4,
+0,
+1
+],
+"player_6c42f0|player_7c5824": [
+26,
+0,
+0
+],
+"player_6c42f0|near:backstep>backstep>atk": [
+3,
+0,
+0
+],
+"player_6c42f0|player_65531a": [
+4,
+0,
+0
+],
+"player_6c42f0|near:backstep>roll_away>still": [
+3,
+0,
+0
+],
+"player_6c42f0|player_fd2e4a": [
+31,
+0,
+3
+],
+"player_6c42f0|player_47d931": [
+16,
+0,
+0
+],
+"player_6c42f0|player_6b041a": [
+7,
+0,
+0
+],
+"player_6c42f0|player_c42172": [
+8,
+0,
+1
+],
+"player_6c42f0|player_829154": [
+10,
+0,
+0
+],
+"player_6c42f0|player_74ac93": [
+22,
+0,
+2
+],
+"player_6c42f0|player_291e4e": [
+10,
+0,
+0
+],
+"player_6c42f0|player_ad32b3": [
+6,
+0,
+0
+],
+"player_6c42f0|player_045984": [
+36,
+1,
+1
+],
+"player_6c42f0|player_ec3a5c": [
+5,
+0,
+0
+],
+"player_6c42f0|player_d7d5c4": [
+4,
+0,
+0
+],
+"player_6c42f0|player_8e4a97": [
+6,
+0,
+1
+],
+"player_6c42f0|player_3dd715": [
+5,
+0,
+0
+],
+"player_6c42f0|player_177c62": [
+19,
+0,
+2
+],
+"player_6c42f0|player_2a51a9": [
+5,
+0,
+0
+],
+"player_6c42f0|player_d7a826": [
+10,
+0,
+0
+],
+"player_6c42f0|player_c15740": [
+7,
+0,
+0
+],
+"player_6c42f0|player_85b8fe": [
+7,
+0,
+0
+],
+"player_6c42f0|player_4fbbb8": [
+9,
+0,
+0
+],
+"player_6c42f0|player_dc5c7a": [
+3,
+0,
+0
+],
+"player_6c42f0|player_cf18c2": [
+3,
+0,
+0
+],
+"player_6c42f0|player_190d92": [
+7,
+0,
+1
+],
+"player_6c42f0|player_44792b": [
+18,
+1,
+0
+],
+"player_6c42f0|player_e7629e": [
+5,
+0,
+2
+],
+"player_6c42f0|player_650b68": [
+4,
+0,
+0
+],
+"player_6c42f0|player_fa86f0": [
+3,
+0,
+0
+],
+"player_6c42f0|player_f0d166": [
+5,
+0,
+0
+],
+"player_6c42f0|player_e62b06": [
+9,
+0,
+3
+],
+"player_6c42f0|player_6604c9": [
+3,
+0,
+0
+],
+"player_6c42f0|player_60ac30": [
+3,
+0,
+0
+],
+"player_6c42f0|player_81d47c": [
+11,
+0,
+4
+],
+"player_6c42f0|player_2aebe2": [
+5,
+0,
+0
+],
+"player_6c42f0|player_2e0b64": [
+6,
+0,
+1
+],
+"player_6c42f0|player_3379b0": [
+22,
+0,
+0
+],
+"player_6c42f0|player_bb70eb": [
+4,
+0,
+1
+],
+"player_6c42f0|player_0f2955": [
+6,
+0,
+0
+],
+"player_6c42f0|player_94314c": [
+4,
+0,
+2
+],
+"player_6c42f0|player_d83874": [
+3,
+0,
+0
+],
+"player_6c42f0|player_4ce6a3": [
+17,
+0,
+5
+],
+"player_6c42f0|near:roll_side>still>backstep": [
+3,
+0,
+0
+],
+"player_6c42f0|player_c26606": [
+5,
+0,
+0
+],
+"player_6c42f0|player_dee8eb": [
+171,
+0,
+22
+],
+"player_6c42f0|player_ece150": [
+8,
+0,
+0
+],
+"player_6c42f0|player_fe1a22": [
+14,
+0,
+1
+],
+"player_6c42f0|player_a85204": [
+8,
+0,
+1
+],
+"player_6c42f0|player_c81cba": [
+11,
+0,
+0
+],
+"player_6c42f0|player_a08f14": [
+274,
+4,
+7
+],
+"player_6c42f0|player_e096cf": [
+17,
+0,
+5
+],
+"player_6c42f0|near:still>backstep>backstep": [
+4,
+0,
+0
+],
+"player_6c42f0|player_ace1f2": [
+38,
+0,
+0
+],
+"player_6c42f0|player_2cd187": [
+19,
+0,
+3
+],
+"player_6c42f0|player_aa163e": [
+4,
+0,
+0
+],
+"player_6c42f0|player_7ffae2": [
+5,
+0,
+0
+],
+"player_6c42f0|player_aa68c4": [
+23,
+0,
+0
+],
+"player_6c42f0|player_bb783a": [
+16,
+0,
+3
+],
+"player_6c42f0|player_778834": [
+6,
+0,
+0
+],
+"player_6c42f0|player_f34b7e": [
+4,
+0,
+0
+],
+"player_6c42f0|player_31bea3": [
+3,
+0,
+0
+],
+"player_6c42f0|player_74e01d": [
+17,
+0,
+0
+],
+"player_6c42f0|player_9f2d8c": [
+12,
+0,
+1
+],
+"player_6c42f0|player_d2fd2a": [
+3,
+0,
+0
+],
+"player_6c42f0|player_6681f3": [
+7,
+0,
+0
+],
+"player_6c42f0|player_ca1e03": [
+18,
+0,
+0
+],
+"player_b2ce31|player_93e5a2": [
+31,
+0,
+5
+],
+"player_b2ce31|player_08641d": [
+10,
+0,
+0
+],
+"player_b2ce31|player_39bbe5": [
+3,
+0,
+0
+],
+"player_b2ce31|player_8dca36": [
+151,
+0,
+18
+],
+"player_b2ce31|player_0c2b37": [
+3,
+0,
+0
+],
+"player_b2ce31|player_6d7c87": [
+56,
+2,
+1
+],
+"player_b2ce31|player_c3c4db": [
+4,
+0,
+0
+],
+"player_b2ce31|player_b248d0": [
+4,
+0,
+1
+],
+"player_b2ce31|player_72bbf5": [
+64,
+0,
+2
+],
+"player_b2ce31|player_886477": [
+3,
+0,
+0
+],
+"player_b2ce31|player_4cb9d8": [
+5,
+0,
+1
+],
+"player_b2ce31|player_84651a": [
+4,
+0,
+0
+],
+"player_b2ce31|player_9b4d99": [
+90,
+0,
+9
+],
+"player_b2ce31|player_2851dc": [
+5,
+0,
+0
+],
+"player_b2ce31|player_4049c1": [
+3,
+0,
+0
+],
+"player_b2ce31|player_63db18": [
+83,
+6,
+3
+],
+"player_b2ce31|player_f071a0": [
+238,
+0,
+20
+],
+"player_b2ce31|player_25b65f": [
+6,
+0,
+0
+],
+"player_b2ce31|player_47908c": [
+8,
+0,
+0
+],
+"player_b2ce31|player_92f3be": [
+126,
+2,
+1
+],
+"player_b2ce31|player_f5d784": [
+9,
+0,
+0
+],
+"player_b2ce31|player_d84eee": [
+14,
+0,
+0
+],
+"player_b2ce31|player_d5ddb2": [
+3,
+0,
+0
+],
+"player_b2ce31|player_b45f7f": [
+3,
+0,
+0
+],
+"player_b2ce31|player_a9f105": [
+218,
+0,
+21
+],
+"player_b2ce31|player_c944df": [
+8,
+0,
+0
+],
+"player_b2ce31|player_31ea1e": [
+4,
+0,
+0
+],
+"player_b2ce31|player_68e4fb": [
+5,
+0,
+0
+],
+"player_b2ce31|player_74ac93": [
+10,
+0,
+0
+],
+"player_b2ce31|player_177c62": [
+3,
+0,
+0
+],
+"player_b2ce31|player_4fbbb8": [
+9,
+0,
+0
+],
+"player_b2ce31|player_44792b": [
+3,
+0,
+0
+],
+"player_b2ce31|player_81d47c": [
+5,
+0,
+0
+],
+"player_b2ce31|player_dee8eb": [
+79,
+0,
+6
+],
+"player_b2ce31|player_a85204": [
+6,
+0,
+0
+],
+"player_b2ce31|player_a08f14": [
+51,
+0,
+1
+],
+"player_b2ce31|player_2cd187": [
+7,
+0,
+1
+],
+"player_b2ce31|player_bb783a": [
+3,
+0,
+0
+],
+"player_b2ce31|player_9f2d8c": [
+4,
+0,
+0
+]
+},
+"global": {
+"player_b3c967": [
+267,
+0,
+42
+],
+"player_d804b9": [
+6,
+1,
+0
+],
+"player_61e25b": [
+10,
+0,
+1
+],
+"player_3cfb43": [
+8,
+0,
+1
+],
+"player_22634b": [
+11,
+0,
+0
+],
+"player_b83f4a": [
+139,
+2,
+5
+],
+"player_8f0868": [
+8,
+0,
+0
+],
+"player_3717b9": [
+7,
+0,
+0
+],
+"player_e76055": [
+27,
+0,
+2
+],
+"player_dc646c": [
+6,
+0,
+0
+],
+"player_014f53": [
+21,
+0,
+6
+],
+"player_615013": [
+6,
+0,
+0
+],
+"player_32f5f1": [
+40,
+0,
+3
+],
+"player_73a023": [
+10,
+0,
+1
+],
+"player_b05621": [
+324,
+0,
+52
+],
+"player_02c67e": [
+25,
+0,
+0
+],
+"player_542254": [
+22,
+0,
+0
+],
+"player_053224": [
+17,
+0,
+0
+],
+"player_512d93": [
+37,
+0,
+0
+],
+"player_5e3e41": [
+5,
+0,
+0
+],
+"player_a37626": [
+5,
+0,
+0
+],
+"player_00b6e5": [
+14,
+0,
+0
+],
+"player_24c732": [
+15,
+0,
+1
+],
+"player_42c5bc": [
+27,
+0,
+0
+],
+"player_d5773e": [
+14,
+0,
+0
+],
+"player_30c41b": [
+7,
+0,
+0
+],
+"player_f06a1e": [
+6,
+0,
+0
+],
+"player_7a7bd4": [
+11,
+0,
+0
+],
+"player_8d2c05": [
+21,
+0,
+3
+],
+"player_d5f862": [
+8,
+0,
+0
+],
+"player_f6825c": [
+21,
+0,
+2
+],
+"player_4f5bfc": [
+9,
+0,
+0
+],
+"player_8522db": [
+15,
+0,
+0
+],
+"player_d60129": [
+7,
+0,
+0
+],
+"player_6faae8": [
+26,
+2,
+0
+],
+"player_54a617": [
+5,
+0,
+0
+],
+"player_971fb8": [
+18,
+0,
+4
+],
+"player_1a5b71": [
+7,
+0,
+1
+],
+"player_92dbed": [
+12,
+0,
+1
+],
+"player_0cba7c": [
+26,
+0,
+4
+],
+"player_801b5a": [
+9,
+0,
+0
+],
+"player_01fe97": [
+8,
+0,
+0
+],
+"player_34563a": [
+16,
+0,
+0
+],
+"player_dd4d76": [
+29,
+0,
+0
+],
+"player_f424a1": [
+11,
+0,
+1
+],
+"player_91ccc2": [
+14,
+0,
+5
+],
+"player_40047d": [
+7,
+0,
+0
+],
+"player_621ab2": [
+10,
+0,
+0
+],
+"player_93e5a2": [
+350,
+0,
+76
+],
+"player_791884": [
+13,
+0,
+0
+],
+"player_338059": [
+24,
+0,
+0
+],
+"player_1d624c": [
+33,
+0,
+3
+],
+"player_26e57c": [
+28,
+0,
+1
+],
+"player_08641d": [
+427,
+12,
+5
+],
+"player_7b90b1": [
+24,
+0,
+5
+],
+"player_ded5ad": [
+7,
+0,
+0
+],
+"player_a5a619": [
+59,
+0,
+1
+],
+"player_712cee": [
+22,
+1,
+3
+],
+"player_c191e1": [
+21,
+0,
+0
+],
+"player_a71523": [
+53,
+0,
+7
+],
+"player_61fe0e": [
+5,
+0,
+0
+],
+"player_a3a507": [
+6,
+0,
+0
+],
+"player_d0e516": [
+5,
+0,
+0
+],
+"player_60bb36": [
+27,
+0,
+1
+],
+"player_39bbe5": [
+64,
+0,
+6
+],
+"player_039dd0": [
+7,
+0,
+0
+],
+"player_f72913": [
+9,
+0,
+1
+],
+"player_7b18c9": [
+40,
+0,
+0
+],
+"player_8dca36": [
+613,
+1,
+120
+],
+"player_accce1": [
+5,
+0,
+0
+],
+"player_0c2b37": [
+37,
+0,
+0
+],
+"player_0c9014": [
+27,
+1,
+2
+],
+"player_d11ad8": [
+21,
+0,
+1
+],
+"player_6d7c87": [
+341,
+16,
+13
+],
+"player_60b121": [
+16,
+0,
+5
+],
+"player_e878e1": [
+12,
+0,
+0
+],
+"player_c3c4db": [
+72,
+0,
+15
+],
+"player_b2686b": [
+7,
+0,
+0
+],
+"player_bff214": [
+19,
+0,
+0
+],
+"player_b248d0": [
+60,
+0,
+14
+],
+"player_0b8d93": [
+13,
+0,
+0
+],
+"player_73e39f": [
+67,
+0,
+11
+],
+"player_bdf5be": [
+5,
+1,
+1
+],
+"player_643cc7": [
+8,
+0,
+1
+],
+"player_0c3689": [
+14,
+0,
+0
+],
+"player_72bbf5": [
+566,
+1,
+122
+],
+"player_3b1a02": [
+27,
+1,
+0
+],
+"player_741055": [
+36,
+0,
+0
+],
+"player_f89fe1": [
+37,
+1,
+2
+],
+"player_86c5f4": [
+40,
+0,
+0
+],
+"player_f9830f": [
+6,
+0,
+0
+],
+"player_51dafc": [
+9,
+0,
+0
+],
+"player_d052d8": [
+11,
+0,
+0
+],
+"player_9aef1f": [
+8,
+0,
+3
+],
+"player_2294f9": [
+14,
+0,
+0
+],
+"player_886477": [
+38,
+0,
+3
+],
+"player_5144a0": [
+8,
+0,
+1
+],
+"player_3b536b": [
+8,
+0,
+1
+],
+"player_d25eb0": [
+8,
+0,
+0
+],
+"player_3d56fd": [
+11,
+0,
+2
+],
+"player_adc18c": [
+37,
+2,
+0
+],
+"player_a0ba94": [
+6,
+0,
+1
+],
+"player_719d61": [
+9,
+0,
+2
+],
+"player_e57ee8": [
+34,
+0,
+4
+],
+"player_2c4e7e": [
+5,
+0,
+1
+],
+"player_f9f6d7": [
+15,
+0,
+0
+],
+"player_27d760": [
+14,
+0,
+1
+],
+"player_c8add2": [
+15,
+0,
+0
+],
+"player_4cb9d8": [
+60,
+0,
+5
+],
+"player_7ca94a": [
+19,
+0,
+0
+],
+"player_da4e05": [
+32,
+0,
+3
+],
+"player_4d2642": [
+13,
+0,
+0
+],
+"player_008866": [
+29,
+1,
+0
+],
+"player_f32b9f": [
+6,
+0,
+1
+],
+"player_003793": [
+8,
+0,
+0
+],
+"player_610f1d": [
+5,
+0,
+0
+],
+"player_84651a": [
+27,
+0,
+4
+],
+"player_f420ae": [
+9,
+0,
+0
+],
+"player_4238dc": [
+8,
+0,
+0
+],
+"player_c73202": [
+8,
+0,
+0
+],
+"player_b76ff5": [
+38,
+0,
+7
+],
+"player_1ab6eb": [
+5,
+0,
+0
+],
+"player_3cc5aa": [
+15,
+0,
+1
+],
+"player_6ed253": [
+10,
+0,
+1
+],
+"player_219329": [
+38,
+0,
+0
+],
+"player_dd83e0": [
+43,
+1,
+1
+],
+"player_8f41e8": [
+6,
+0,
+3
+],
+"player_606cdf": [
+12,
+0,
+1
+],
+"player_c6e0d9": [
+5,
+0,
+0
+],
+"player_c7b1e4": [
+33,
+0,
+5
+],
+"player_5821ce": [
+6,
+0,
+0
+],
+"player_78bc23": [
+6,
+0,
+0
+],
+"player_f75974": [
+8,
+0,
+0
+],
+"player_030ff1": [
+12,
+0,
+0
+],
+"player_9b4d99": [
+410,
+3,
+89
+],
+"player_f545f8": [
+11,
+0,
+0
+],
+"player_2851dc": [
+32,
+0,
+0
+],
+"player_4049c1": [
+21,
+0,
+1
+],
+"player_0448e1": [
+33,
+0,
+0
+],
+"player_63db18": [
+522,
+14,
+19
+],
+"player_a59651": [
+24,
+0,
+7
+],
+"player_fab078": [
+28,
+0,
+0
+],
+"player_0c9a9c": [
+36,
+0,
+5
+],
+"player_bc693b": [
+5,
+0,
+0
+],
+"player_ea9551": [
+48,
+1,
+0
+],
+"player_a5105e": [
+46,
+0,
+9
+],
+"player_227971": [
+20,
+3,
+0
+],
+"player_fcc6e5": [
+35,
+0,
+8
+],
+"player_0b4eaf": [
+7,
+0,
+0
+],
+"player_8a8ce3": [
+18,
+0,
+0
+],
+"player_f071a0": [
+1049,
+3,
+175
+],
+"player_829a3d": [
+21,
+0,
+1
+],
+"player_25b65f": [
+59,
+0,
+0
+],
+"player_47908c": [
+56,
+0,
+1
+],
+"player_95d622": [
+39,
+1,
+0
+],
+"player_92f3be": [
+591,
+22,
+13
+],
+"player_a1c1cc": [
+31,
+0,
+9
+],
+"player_679e9f": [
+27,
+2,
+0
+],
+"player_f5d784": [
+103,
+0,
+24
+],
+"player_f39d62": [
+5,
+0,
+0
+],
+"player_636db9": [
+9,
+0,
+1
+],
+"player_97dcb7": [
+5,
+0,
+0
+],
+"player_742631": [
+36,
+1,
+2
+],
+"player_d84eee": [
+120,
+0,
+20
+],
+"player_a6e195": [
+7,
+0,
+0
+],
+"player_529f8b": [
+10,
+0,
+0
+],
+"player_fb4a09": [
+10,
+0,
+0
+],
+"player_d5ddb2": [
+35,
+1,
+1
+],
+"player_b45f7f": [
+97,
+0,
+12
+],
+"player_e0e436": [
+5,
+0,
+0
+],
+"player_2313cf": [
+9,
+0,
+0
+],
+"player_6da252": [
+7,
+0,
+0
+],
+"player_5f6d06": [
+30,
+1,
+0
+],
+"player_a9f105": [
+1340,
+5,
+228
+],
+"player_4bff10": [
+59,
+0,
+0
+],
+"player_c944df": [
+70,
+0,
+0
+],
+"player_31ea1e": [
+61,
+1,
+3
+],
+"player_68e4fb": [
+56,
+0,
+1
+],
+"player_c605e4": [
+15,
+0,
+4
+],
+"player_1f0513": [
+5,
+0,
+0
+],
+"player_b05634": [
+7,
+0,
+0
+],
+"player_e1e789": [
+7,
+0,
+1
+],
+"player_7c5824": [
+35,
+0,
+0
+],
+"player_65531a": [
+5,
+0,
+0
+],
+"player_fd2e4a": [
+44,
+0,
+6
+],
+"player_47d931": [
+26,
+0,
+0
+],
+"player_6b041a": [
+10,
+0,
+0
+],
+"player_c42172": [
+17,
+0,
+1
+],
+"player_829154": [
+15,
+0,
+0
+],
+"player_74ac93": [
+64,
+0,
+7
+],
+"player_9dbc6a": [
+5,
+0,
+0
+],
+"player_291e4e": [
+18,
+0,
+0
+],
+"player_503cea": [
+17,
+0,
+1
+],
+"player_ad32b3": [
+15,
+0,
+0
+],
+"player_045984": [
+72,
+4,
+1
+],
+"player_ec3a5c": [
+9,
+0,
+0
+],
+"player_c0e6e7": [
+11,
+0,
+4
+],
+"player_d7d5c4": [
+5,
+0,
+0
+],
+"player_8e4a97": [
+13,
+0,
+2
+],
+"player_3dd715": [
+7,
+0,
+0
+],
+"player_177c62": [
+40,
+0,
+4
+],
+"player_2a51a9": [
+7,
+0,
+0
+],
+"player_d7a826": [
+18,
+0,
+0
+],
+"player_c15740": [
+10,
+0,
+0
+],
+"player_85b8fe": [
+16,
+0,
+0
+],
+"player_4fbbb8": [
+45,
+0,
+6
+],
+"player_fa65bf": [
+5,
+0,
+0
+],
+"player_dc5c7a": [
+13,
+0,
+0
+],
+"player_cf18c2": [
+17,
+0,
+0
+],
+"player_190d92": [
+19,
+0,
+1
+],
+"player_44792b": [
+52,
+1,
+0
+],
+"player_e7629e": [
+10,
+0,
+2
+],
+"player_650b68": [
+8,
+0,
+0
+],
+"player_fa86f0": [
+8,
+0,
+0
+],
+"player_f0d166": [
+8,
+0,
+0
+],
+"player_e62b06": [
+22,
+0,
+5
+],
+"player_6604c9": [
+10,
+0,
+0
+],
+"player_bb16f6": [
+11,
+0,
+0
+],
+"player_60ac30": [
+7,
+0,
+0
+],
+"player_81d47c": [
+44,
+0,
+7
+],
+"player_2aebe2": [
+25,
+0,
+0
+],
+"player_00aad8": [
+17,
+1,
+1
+],
+"player_2e0b64": [
+19,
+0,
+1
+],
+"player_3379b0": [
+54,
+1,
+0
+],
+"player_bb70eb": [
+12,
+0,
+1
+],
+"player_0f2955": [
+7,
+0,
+0
+],
+"player_bdce9c": [
+6,
+0,
+0
+],
+"player_94314c": [
+8,
+0,
+3
+],
+"player_d83874": [
+6,
+0,
+0
+],
+"player_4ce6a3": [
+30,
+0,
+7
+],
+"player_c26606": [
+12,
+0,
+0
+],
+"player_54d664": [
+5,
+0,
+0
+],
+"player_b8bcdf": [
+7,
+0,
+0
+],
+"player_dee8eb": [
+433,
+1,
+80
+],
+"player_ece150": [
+14,
+0,
+0
+],
+"player_fe1a22": [
+27,
+0,
+1
+],
+"player_a85204": [
+31,
+1,
+1
+],
+"player_c81cba": [
+24,
+0,
+0
+],
+"player_a08f14": [
+520,
+15,
+13
+],
+"player_e096cf": [
+26,
+0,
+7
+],
+"player_ace1f2": [
+48,
+0,
+1
+],
+"player_2cd187": [
+57,
+0,
+10
+],
+"player_aa163e": [
+6,
+0,
+0
+],
+"player_35fcd5": [
+5,
+0,
+1
+],
+"player_7ffae2": [
+10,
+0,
+0
+],
+"player_aa68c4": [
+53,
+1,
+0
+],
+"player_bb783a": [
+43,
+0,
+6
+],
+"player_778834": [
+8,
+0,
+0
+],
+"player_f34b7e": [
+6,
+0,
+0
+],
+"player_31bea3": [
+7,
+0,
+0
+],
+"player_74e01d": [
+33,
+0,
+0
+],
+"player_9f2d8c": [
+35,
+0,
+6
+],
+"player_a6e943": [
+5,
+0,
+0
+],
+"player_d2fd2a": [
+6,
+0,
+0
+],
+"player_6681f3": [
+10,
+0,
+0
+],
+"player_ca1e03": [
+26,
+3,
+0
+]
+}
+}

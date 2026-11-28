@@ -1,0 +1,1209 @@
+# rules.txt - the bot's knobs. Edit a value and save: the running bot picks it up within ~1 s
+# and prints what changed. Delete a line (or put # in front) to go back to the code's value.
+#
+#   NAME = value          numbers, True/False, (a, b) tuples, {"key": value} dicts
+#   [section]             which part of the bot the knobs below belong to
+#   (restart)             marked knobs are copied when the bot starts: they only change on a restart
+#
+# Units are in the names: _M metres, _MS milliseconds, _S seconds, _MPS metres/second,
+# _DEG degrees, _RAD radians, _FRAC a share (0-1). The full rules, in words: RULES.md.
+# This file wins over the code (the bot lists the differences when it starts).
+# Regenerate / add new knobs, keeping your values:  .venv/bin/python -m ptde_ai.rulefile
+
+
+[switches]   # on/off switches and settings (brain.Config)
+
+learn_explore = 0.1                      # outcome learner: try a random allowed response this often
+learn_seed = True                        # ...starting from the recordings' scores (models/outcome_seed.json)
+perfect_block = True                     # the perfect block is one of the answers to an incoming hit (PB_*);
+
+## off: only their kick and a hit with no stamina to roll get blocked
+player_weapon_range = 2.5                # original hardcoded values
+enemy_weapon_range = 6.0
+prefer_two_hand = True                   # metal-crow's build: two-hand when out of range
+
+## metal-crow's build kept a weapon in the second left slot. With nothing to swap to (e.g. fists in
+## both hands) this re-fires every 500 ms forever, so it's off by default.
+switch_off_fists = False
+cardinal_rolls = False                   # original only rolled along one stick axis
+use_attack_net = True
+use_defense_net = True
+
+## Poise through hits that can't stagger us and punish with a (pivot) backstab instead of rolling.
+## The original rolled from everything.
+poise_tank = True
+tank_margin = 5.0                        # our poise must beat their poise damage by this much
+tank_min_hp_frac = 0.4                   # below this share of max HP, roll anyway
+tank_range = 3.5                         # pivot only when this close; farther away, just walk in
+
+## Tank only from where a pivot can reach their back (user 2026-11-25: "tanking claymore hits,
+## longsword hits ... standing there eating it like a doofus. If he's going to eat an attack, use it
+## to go for a backstab as long as it's not stunning him. Otherwise dodge."). Live: 84 tank
+## decisions, 0 backstabs, 70 never even an attempt - nearly all from in front of them.
+tank_min_off_front = 70.0                # at a shoulder or further round
+tank_max_dist = 2.0
+tank_max_dmg_frac = 0.08                 # don't tank attacks known to cost more than this share of max HP (0.15 let it eat 287s)
+roll_past = True                         # roll past their side toward their back, not away
+default_enemy_reach = 3.0                # until we've been hit and learned their weapon's reach
+spacing_margin = 0.8                     # hold this far outside their reach in neutral
+
+## Havel + Great Club build (user, 2026-11-23): no R1s at all - only backstabs (kick input), and a
+## ghost strike instead of an R1 out of a roll. False = the earlier pokes/punish style.
+backstab_only = True
+
+## early kick from predicted geometry (2026-11-25): built, but off until it's checked live
+early_kick = False
+
+## Go for backstabs by sprinting in from outside their reach, never by strafing / walking up to them
+## (user 2026-11-26: "he should be sprinting for them" ... "he should be allowed to backstab as soon
+## as one is available, but he shouldn't be casually strafing up to him"). Any backstab that's there
+## is still taken; what's off is the close-range strafe / pivot / footsie walk-in that sets one up. ...
+bs_sprint_only = False
+
+## Neutral roll openers (opp_patterns.OPENERS: roll at them / past their side while they stand
+## there), off 2026-11-27 (user: "stop rolling at nothing lmao")
+roll_openers = False
+
+## On their back, always (user 2026-11-26: "the backstab is the most important thing in this game.
+## Everything bot king does must serve his hunger for backstabs" ... "he's literally just being slow
+## to go to the opponent's back. He should be on your ass like an ass addict"). Live before it, 13
+## rounds vs the user: 31% of the time in footsies, 3% running in, 4 backstab attempts. With it, in ...
+relentless = True
+
+## The neutral game (user 2026-11-27): "He still isn't managing his spacing very well. He should be
+## out of range, patient, with his guard up, baiting me into walking forward so that he can sprint in
+## and sink a backstab while I'm pressing R1 and moving forward ... R1 is a form of forward movement
+## because it sends you forward a bit". 20 min before it: 68% of the fight within 2 m of them, 54 of ...
+bait = True
+
+## ...and at a sprint (user 2026-11-26: "he needs to be SPRINTING. He may even need to pivot backstab
+## with an initial block for boost"). Live on the first relentless build: 19% of the fight in the
+## locked-on strafe, B never held - walking round a 3-swing chain, 301 a hit, "tanks turning into
+## backstabs: 10%". With this every trip round to their back is unlocked, block for RACE_BLOCK_MS as ...
+sprint_round = True
+
+[brain]   # ptde_ai/brain.py
+
+EQUIP_COOLDOWN_MS = 2000
+TOGGLE_RACE_MS = 4000                    # after a toggle escape, a race this soon stays one-handed
+
+## User 2026-11-25: "He should be SPRINTING for a backstab every time he performs a toggle escape".
+## Every toggle escape (the left-hand switch out of a stun) starts a sprint round them for the
+## backstab (PIVOT_BS, sprinting from any distance) for TOGGLE_SPRINT_MS or until he's in place. An
+## escaped stun isn't a wake-up: the no-R1-on-wake-up rule would block the kick for 1.5 s.
+TOGGLE_SPRINT_MS = 2500
+TOGGLE_SPRINT_MIN_M = 0.5                # sprint to any waypoint further than this
+PIVOT_SIDE_M = 1.3                       # how wide to go round the enemy
+PIVOT_BEHIND_M = 0.8                     # the spot behind them we aim for
+PIVOT_SPRINT_MIN_M = 1.0                 # while they swing, sprint round them from this far (2.2 otherwise)
+
+## Long windups (user 2026-11-25): "For weapons and spells with long windups, bot king should race
+## for a backstab during the startup. If he is to be hit, he should block and roll (pressing B during
+## a sprint results in a jump unless you hold block and you never ever want to jump)". Before: inside
+## their reach a winding-up swing got DELAY (back off / edge in) and a roll at 0.55 s out; nothing ...
+LONG_WINDUP_S = 0.8                      # hit at least this far off when it starts (table median 0.75 s)
+LONG_WINDUP_RACE_M = 5.0
+
+## Rolls only when a backstab is impossible (user 2026-11-26: "Don't roll if you are close enough to
+## race for a backstab. He rolls at the smallest thing. Only ever roll if a backstab is impossible.
+## Always go for the backstab unless it's impossible."). Supersedes the per-opponent "tanking hasn't
+## been turning into backstabs: dodging instead" and the long-windup "about to be hit: roll". An ...
+RACE_BS_M = 5.0
+
+## Outspace by default (user 2026-11-26, after a curved sword took 19.8k for 2.8k in 4.7 min - half
+## of it while pivoting round their swings: "he keeps looking for a backstab angle instead of
+## managing his spacing. As a general rule, he should outspace everything unless he's racing for a
+## backstab. He should use his opponent's attack patterns to predict safe opportunities to run/pivot ...
+OUTSPACE_MPS = 2.2
+OUTSPACE_REACT_S = 0.12
+OUTSPACE_MARGIN_M = 0.4
+FOLLOW_MS = 400
+FOLLOW_KEEP = 0.75
+FOLLOW_PRIOR = 0.5
+FOLLOW_SAFE = 0.35
+
+## Incoming-hit responses and their priors for the outcome learner: the old hand-written order, so
+## with nothing learned yet he plays by this order (outspace > strafe backstab > perfect block > roll
+## > pivot). ("pblock": the perfect block below - above the roll, so a hit he can't back out of or
+## poise through gets blocked rather than rolled, until the learner finds it going badly against that ...
+HIT_PRIORS = {'outspace': 0.3, 'strafe': 0.2, 'pblock': 0.15, 'roll': 0.1, 'pivot': -0.05}
+
+## Strafe backstab (user 2026-11-26: "Outspace by default. If you can't outspace, but you have the
+## poise, go for a strafe backstab (lock on and circle to their back)"). Replaces the unlocked
+## sprint-round pivot for a hit we take on poise: locked on, circle at STRAFE_BS_R toward the nearer
+## way round to their back; the backstab instinct kicks when it's lined up.
+STRAFE_BS_R = 1.0
+STRAFE_BS_MAX_MS = 2500
+STRAFE_BS_QUIT_M = 4.0                   # further from them than this: no strafe backstab (the routine quits)
+
+## Counter strafe backstab (user 2026-11-26: "if someone is trying to circle/strafe backstab bot
+## king, bot king should back up one step and go for his own circle/strafe backstab. It's literally
+## the best defense against obvious circle/strafe backstab attempts, whereas kicks are more for
+## defending against pivot bs and run bs"). Recordings to 2026-11-26: orbited within 2.5 m he was ...
+CIRCLE_M = 2.5                           # they're orbiting us this close...
+CIRCLE_MIN_RADPS = 1.2                   # ...this fast round us (~70 deg/s)...
+CIRCLE_MAX_MPS = 4.5                     # ...at a walk / strafe / jog, not a sprint (that's a pivot / run backstab)
+CIRCLE_HOLD_MS = 200                     # ...for this long
+COUNTER_STEP_MS = 280                    # one step straight back first
+COUNTER_ROOM_M = 0.9                     # needs this much floor behind us
+COUNTER_COOLDOWN_MS = 1500
+
+## (user 2026-11-27: "he should use strafe backstab defense as well as pivot backstab and use them
+## both in situations he and his opponents have found success in. Pivot: unlocked movement. Strafe:
+## locked-on movement" - counter = step back + the locked-on strafe backstab, pivot = the unlocked
+## sprint round)
+CIRCLE_PRIORS = {"counter": 0.20, "pivot": 0.15, "turn": 0.0}
+COPY_WINDOW_MS = 1500                    # how they moved over this long before their backstab on him...
+COPY_FACING_FRAC = 0.6                   # ...facing him this much of it = a strafe (locked on), else a pivot
+COPY_MIN_TICKS = 20
+NEUTRAL_PICK_MS = 2000                   # one learner pick (and one scored example) per this long in neutral
+
+## Kick aim (user 2026-11-26: "he does not aim his kicks at all ... If his opponent is circling his
+## left side when he decides to kick, he should aim the kick 90 degrees to the left"). Recordings: by
+## the time a kick connected they were 15+ deg off his nose 40% of the time; backstabbed after 20% of
+## kicks when they circled to his left, 15% right, 7% not circling.
+KICK_AIM_S = 0.4                         # aim where their orbit puts them this far ahead...
+KICK_AIM_MAX_RAD = 1.5707963267948966    # ...at most 90 deg round
+BS_REPRESS_MS = 1000                     # no second backstab press this soon (261 presses mid-kick: 0 backstabs)
+ADVANCE_MS = 700
+ADVANCE_MPS = 1.8
+PATTERN_MIN_N = 5
+WINDUP_FRONT_DEG = 105.0
+CAST_WINDUP_S = 0.8                      # casts without a projectile release time
+
+## Rolling out of a sprint: B is already held, so let go of it for a frame (a fresh tap) with block
+## held from then until the roll is out - B alone mid-sprint is a jump.
+SPRINT_B_MS = 200                        # B held this long = sprinting
+SPRINT_AFTER_MS = 300                    # ...and this soon after letting go still counts (momentum)
+SPRINT_ROLL_GAP_MS = 50                  # B up this long (> 1 game frame) before the roll press
+SPRINT_ROLL_MAX_MS = 900                 # block held until the roll / backstep is out (or this long)
+READY_MAX_M = 1.5
+STORE_MAX_MS = 1500
+TAP_BLOCK_FIRST_MS = 40
+TAP_PRESS_MS = 70
+TAP_BLOCK_AFTER_MS = 200
+BS_CANCEL_RANGE = 3.0                    # 2x backstab range: close enough that a backstab is a real threat
+
+## AIMethods.h timings (ms)
+R3_TRIGGER = 50                          # (restart)
+CAMERA_ROTATE_AFTER_LOCKON = 180         # (restart)
+GAME_REGISTER_ACTION = 170               # (restart)
+BACKSTAB_ANIM = 225                      # animation type of a backstab (ours or theirs)
+LUNGE_REACH_M = 5.0
+LONG_WEAPON_BONUS_M = 1.0                # spears, halberds, scythes (weapon class 1000-1249)
+FLAME_REACH_M = 6.0
+SPELL_REACH = {145: 4.0, 146: 4.0, 155: 5.0, 156: 5.0, 163: 5.0, 164: 5.0, 167: 2.5, 168: 2.5}
+PROJECTILE_MIN_M = 4.0                   # closer than this the normal roll logic handles it
+PROJECTILE_MAX_M = 30.0
+AIM_CONE_DEG = 35.0                      # they're aiming at us
+SIDESTEP_MS = 900
+
+## Projectile timing (live 2026-11-24 vs a sorcerer: the sidestep started at the cast and ended just
+## as the spell was released ~1 s later; it tracked us and hit, 37 hits / 8.7k damage). Hit time =
+## cast start + release + distance / speed; roll so the i-frames cover it. The sorcery release is
+## learned from hits ("proj_release:<family>" in hit memory).
+PROJ_FAMILY = {157: 'sorcery', 158: 'sorcery', 173: 'fireball', 174: 'fireball', 143: 'miracle', 144: 'miracle', 147: 'spear', 148: 'spear', 65: 'bow', 66: 'bow', 67: 'bow', 69: 'bow', 70: 'bow'}
+PROJ_RELEASE_S = {'sorcery': 1.0, 'fireball': 0.9, 'miracle': 0.8, 'spear': 0.8, 'bow': 0.5}
+PROJ_SPEED_MPS = {'sorcery': 9.0, 'fireball': 8.0, 'miracle': 15.0, 'spear': 20.0, 'bow': 25.0}
+PROJ_ROLL_LEAD_S = 0.2                   # start the roll this long before the hit
+PROJ_WINDOW_S = 0.6                      # ...and give up this long after it
+REACH_CAP_M = 4.5                        # a learned non-lunge reach never counts for more than this
+LUNGE_REACH_CAP_M = 7.0                  # (+ the long-weapon bonus): one misattributed hit can't make
+
+## the bot roll from across the arena
+LINE_UP_M = 1.45                         # at their back within this... (1.3 until 2026-11-24)
+LINE_UP_DEG = 55.0                       # ...and this far off it: turn in and take the backstab
+KICK_FACING_SIDE_MAX = 135.0             # ...at their shoulder he's faced past them (see G.BS_SIDE_*): the flick turns him in
+
+## The kick's aim from their side: into the zone behind their back (G.BS_ZONE_AIM_BACK_M behind their
+## centre), per the user's sketch of the shape (2026-11-26) - the same idea as wiggling for the angle
+## in a wall backstab. (In between I had it turning a fixed 100 deg from his run line, reading "aim
+## slightly more than 90 degrees when he runs past my shoulders" as the kick's turn; with the sketch ...
+SIDE_KICK_LEAD_S = 0.15
+SIDE_KICK_PRED_DEG = 50.0
+SIDE_KICK_STILL_DPS = 60.0
+KICK_FACING_MAX = 45.0                   # only kick-backstab when facing them this closely (2026-11-23:
+JUMP_NEUTRAL_MS = 70
+
+## Early kick (user 2026-11-25: "most of his misses come from kicking toward my back too late").
+## Recordings: backstab windows last a median 160 ms, but the bot pressed ~80 ms after one opened
+## (stick centring) and the kick starts ~90 ms after the press - so most kicks started after the
+## window had closed. Now the kick also starts when the backstab geometry PREDICTED for the moment ...
+KICK_START_MS = 90                       # press -> the kick's first frame (measured live 2026-11-25)
+PREDICT_NEAR_M = 1.6                     # predict only from this close...
+PREDICT_NEAR_DEG = 75.0                  # ...and this far off their back at most (115 with G.SHOULDER_KICK on)
+PAUSE_FORGET_MS = 500                    # brain not ticked this long: forget who's down (it's stale)
+MOTION_WINDOW_MS = 100                   # velocities / turn rates from this much history
+FLICK_GIVE_UP_MS = 1500                  # still mid-animation this long: drop the jump, never a plain R2
+
+## A backstab attempt is a kick input, never a plain R1 (user 2026-11-26: "when the fuck did I ever
+## say it's okay to attempt a backstab with a regular R1? Backstab attempts need to be performed with
+## a kick input"). Recordings (2026-11-26, 782 kick inputs): from a neutral stance 2 of 494 came out
+## as a plain R1; out of his guard 27 of 219 did (L1 held within the last 100 ms: 15-19%, 150 ms or ...
+KICK_GUARD_DOWN_MS = 100
+
+## No skids (user 2026-11-26: "he's turning the joystick too fast, resulting in the 'skid' animation
+## ... the sudden change in direction causes him to skid which ruins the backstab"). The skid is
+## animation aXX_0610: turning disabled, nothing cancels it for 667 ms. Recordings: 61 skids, 0
+## backstabs within a second of one; at a sprint a stick turn of 90 deg or more skidded 10-23% of the ...
+SKID_FAST_MS = 300
+SKID_TURN_DPS = 420.0                    # (the sprint round them needs ~340 deg/s)
+SKID_FREE_DEG = 45.0                     # a change this small goes through at once
+SKID_RESET_MS = 180                      # stick centred this long: he's stopped, any direction is fine
+
+## ...and the kick's R1 waits for a sprint's B to have been down SPRINT_HOLD_MS: R1 let B go early
+## and the short tap came out as a roll (17 rolls out of the sprint round them in an hour of
+## recordings).
+KICK_CLEAN_WAIT_MS = 300
+KICK_CLEAR_M = 2.0                       # right behind them within this: no sprint block (the kick's next)
+OKI_AFTER_BS_MS = 3000                   # after our backstab ends: they're getting up
+OKI_AFTER_KICK_MS = 1200                 # kick connected: they're stunned
+KICK_HIT_WINDOW_MS = 800
+KICK_RACE_MS = 2500                      # race for their back this long after a clean kick
+
+## User 2026-11-24: "if the opponent's back is facing you, go for the backstab even if it means
+## taking damage". Back to us = we're within BACK_TURNED_DEG of straight behind them, this close.
+## Then: no dodging (the old check rolled from swings aimed the other way), go for their back. Only
+## exception: a hit we know would kill us.
+BACK_TURNED_DEG = 60.0
+BACK_CHASE_M = 5.0
+
+## Kick backstab as ONE motion (user 2026-11-24): kick (aimed at them: unlocked, kicks aim freely) >
+## unlock > block + sprint together from the first instant (max speed ASAP) > let go of block >
+## circle to their back > backstab. Every kick that isn't a backstab chains into it.
+KICK_UNLOCK_MS = 30
+
+## Turtles (user 2026-11-24: "did nothing in a corner while bot king wiggled around"): standing still
+## with the shield up, facing us, this long: mix kicks (mostly) and jumping attacks, and rolling
+## ghost strikes. Recordings: player_928069 sat 2-7 s shield up and the bot just circled.
+TURTLE_MS = 1500
+TURTLE_M = 4.5
+TURTLE_SHIELD_FRAC = 0.5
+TURTLE_MIX = (('kick', 0.65), ('jump', 0.25), ('roll', 0.1))
+TURTLE_GAP_MS = (500, 1200)
+TURTLE_REACH = {'kick': 1.1, 'jump': 2.4, 'roll': 2.8}
+
+## Rolling attacks only with room to roll (user 2026-11-26: "he needs to stop doing roll attacks
+## randomly at the wall"): the roll goes toward a flank (40 deg off them) with at least ROLL_ROOM_M
+## of clear floor - the roomier one - and with neither, it's a kick instead. (The side used to be
+## random.)
+ROLL_ROOM_M = 3.5                        # (was 2.5; user 2026-11-26, again: "STOP DOING ROLLING ATTACK TOWARDS THE WALL" -
+
+## the roll plus the attack's lunge ended on the wall; and the side was picked before the routine
+## ran, with a random side as the fallback)
+ROLL_END_WALL_M = 1.0                    # ...and where the roll ends must be this far off any wall
+TURTLE_APPROACH_MS = 2000
+
+## Same fight, later: mostly they just stood (anim 0) and turned with us - races at 0.9 m that never
+## gained on their back, then "they're behind us: turn", race again, for minutes. A race that gains
+## nothing in RACE_NO_PROGRESS_MS: they turn with us. No races against them for RACE_FUTILE_MS; hit
+## them with the turtle mix-up instead.
+RACE_FUTILE_MS = 6000
+MIRACLE_RECENT_MS = 6000
+SLOW_WARMUP_MS = 300                     # getting going doesn't count
+SLOW_WINDOW_MS = 600
+NORMAL_MPS = 2.0                         # this fast again: it's worn off
+SLOWED_MS = 10000
+SLOW_KICK_M = 1.3                        # kick from this close, R1 within our weapon's reach
+SLOW_MIX_GAP_MS = (250, 650)
+CURVED_POISE_GUESS = 25.0
+
+## User 2026-11-24: "ahmine is just standing there ... in the corner, buff, and use pyros while bot
+## king stands there and eats it". Two causes: the caster's MLGS was learned to reach 5.95 m (its
+## projectile R2), so neutral spacing hovered at 6-7 m - pyromancy range; and nothing went in on a
+## standing opponent at range. Spacing now assumes at most SPACING_REACH_CAP of melee reach (the ...
+SPACING_REACH_CAP = 3.5
+CHARGE_STATIC_MS = 1200
+CHARGE_HANDOFF_M = 1.8                   # close enough: the race / line-up / kick takes it from here
+CHARGE_MAX_MS = 4000
+FLEE_SAFE_M = 8.5
+FLEE_ROLL_GAP_MS = 700
+FLEE_TAP_MS = 90
+FLEE_MAX_MS = 4000
+SURGE_REACH_M = 5.5                      # recordings: hit from up to 5.0 m (one cast started 6.15 m out)
+SURGE_SAFE_M = 6.5
+
+## Wake-up machine (user 2026-11-24: "he is here to cook you breakfast"): they're down - after our
+## backstab, kickstunned or staggered - so stand at their back and kick-backstab the moment they're
+## up.
+OKI_SPOT_M = 0.75
+OKI_ARRIVE_M = 0.35
+OKI_MAX_MS = 4500
+
+## "Kick their back the very frame they wake up" (user 2026-11-24): at the spot, facing them, stick
+## centred and unlocked so the kick goes out with zero delay; and with a learned wake-up time
+## ("wake_ms:bs" after our backstab, "wake_ms:stun" after a kickstun / stagger, in hit memory) press
+## WAKE_LEAD_MS before it so the kick lands on their first vulnerable frame.
+WAKE_LEAD_MS = 50
+
+## Backstab immunity (user 2026-11-24: "He's not landing backstabs from all those kicks because the
+## opponent is still waking up. Players can also decide not to press buttons or move the sticks,
+## which extends their backstab immunity. He should always go for the backstab the very moment their
+## backstab immunity from stun or backstab ends"). Recordings: after our backstab / a clean kick the ...
+DOWN_MAX_MS = {'bs': 10000, 'stun': 6000}
+
+## Up is also when they MOVE (user 2026-11-28: "he was standing behind player_cd98d2 for seconds at a
+## time while he was completely idle. He's misunderstanding something about idle"). Some players'
+## animation data never updates on our side (player_cd98d2: type 0, id -1, timer 0.3 all fight,
+## walking or lying), and for others it often stays frozen after they get up: he held the wake-up ...
+DOWN_POSE_STUN_MS = 1500
+DOWN_TURN_DEG = 30.0
+DOWN_MOVE_M = 0.4
+
+## 2026-11-26, recordings (299 lined-up wake-up kicks, free to act): pressed within 100 ms of their
+## data moving 10% were backstabs, 100-200 ms 37%, 200-300 ms 46%, later 68-74% - the first thing
+## that moves is them starting to get up, or rolling out (a roll's first frames can't be backstabbed:
+## 0 of 39 into a side roll). So: the kick waits WAKE_HOLD_MS after their data moves, and never goes ...
+WAKE_HOLD_MS = 250
+
+## Backstab immunity has two ends (user 2026-11-26: "Players sometimes delay ending their backstab
+## immunity to throw off the kick bs timing"). Game files: the backstab victim (a00_9420) can roll
+## from 4767 ms and gets SpEffect 39 (no throws, 0.7 s) at 4700 ms - so someone who gets up at once
+## is still immune ~0.6 s after they move, and someone who stalls past it is open the moment they ...
+BS_IMMUNE_MS = 5520
+BS_IMMUNE_JUDGE_MS = 130                 # an R1 this soon after the edge is a test of the edge
+BS_IMMUNE_LATER_MS = 20
+BS_IMMUNE_EARLIER_MS = 8
+BS_IMMUNE_RESULT_MS = 500                # the backstab / kick animation shows within this of the R1
+
+## Poise backstab on sight (user 2026-11-26: "he should be going for a backstab just from the sight
+## of great combustion, not when he gets hurt from it. Same for anything else that he would poise
+## bs"): the strafe backstab starts the moment their windup shows, not when the hit is about to land
+## (it used to wait for the last 0.55 s of a combustion). Combustion wasn't in the poise table at ...
+SEEN_POISE = {167: 40.0, 168: 40.0}      # their animation type -> poise damage, where the table has none
+
+## User 2026-11-26: "He's just standing there and doing nothing while getting backstabbed. He should
+## be perfect blocking every kick and poise bsing every r1". R1s his poise takes: the strafe
+## backstab, on sight, every time (not the learner's pick, not backing out). Their kick: block it -
+## L1 up just before it lands, down when it's over - never a roll, a pivot or a trade.
+KICK_BLOCK_S = 0.5
+
+## Perfect block (user 2026-11-26: "A perfect block is when you release the block input the very
+## frame a hit packet is recieved, which allows the player to block a hit without being put into
+## blockstun ... He can walk forward and press the block input while the opponent winds up, then
+## release the block input the very second he receives the hit. He should waste no time going for a ...
+PB_HIT_ANIM_ID = 20150
+PB_STAMINA_DROP = 8                      # stamina down this much in one tick behind the guard: a blocked hit
+PB_AFTER_MS = 200
+PB_STRAFE_M = 3.0                        # the follow-up strafe backstab: not from further than this
+PB_FOLLOW_MS = 500                       # ...and started within this long of the hit
+PB_SWING_OVER_S = 0.25                   # no hit this long after their hurtbox began: it missed - guard down
+PB_MAX_MS = 2500
+PB_MIN_STAMINA = 60                      # the learner's pick only with this much (2026-11-25: blocked at 31, lost 147 HP)
+
+## Letting go BEFORE the hit (user 2026-11-26: "he is not letting go of block early enough"). The
+## first version let go on the tick the hit showed in memory and counted 109 of 118 "clean" -
+## wrongly: the two-handed guard's blockstun is animation 129, not 83, and with it counted 157 of 173
+## blocks that afternoon were blockstun (16 clean). By the time the hit shows, the game has already ...
+PB_RELEASE_LEAD_S = 0.055
+PB_HIT_LEFT_S = 0.05
+PB_HIT_LEARN = 0.3                       # how fast the learned hit moment follows the latest hit
+PB_MIN_HOLD_MS = 150                     # the guard isn't up before this: no letting go earlier
+PB_LATE_S = 0.08                         # the moment to let go passed this long ago: hold on, let go on the hit
+PB_REGUARD_MS = 110
+
+## He tunes that timing himself (user 2026-11-26: "He should tune the pb timing himself. It will be
+## different for every move and player because latency and every animation has its own timing"). Per
+## opponent and attack ("pbo:<name>:<anim>"): a blockstun means he let go too late - next time that
+## attack from that player gets PB_STEP_EARLIER_S earlier; a hit that got through after he let go ...
+PB_STEP_EARLIER_S = 0.012
+PB_STEP_LATER_S = 0.025
+
+## The block is an option select with the poise backstab (user 2026-11-26: "what I am aiming for is
+## not a perfect block perfectly every single time, but I am option selecting for either a perfect
+## block backstab or a poise backstab. So if the bot ends up letting go of block slightly too early,
+## then you can still get the poise backstab which is a hell of a lot better than just getting hit"). ...
+PB_TANK_EARLY_S = 0.025
+PB_TANK_STEP_EARLIER_S = 0.025
+PB_TANK_STEP_LATER_S = 0.006
+PB_REL_BLOCK_MS = 130                    # after letting go: a stamina drop this soon is the hit on the guard
+PB_REL_MAX_MS = 900                      # ...and nothing by then: their swing missed
+PB_THROUGH_HP = 40                       # an HP drop this big after letting go: their hit (not poison)
+
+## A backstab beats a block (user 2026-11-26: "He should never attempt a perfect block if it means
+## missing a backstab. Holding block does not allow you to backstab and should be released before
+## attempting a backstab" and "He needs to turn those perfect blocks into backstabs"). No block
+## starts while a backstab is on - he's behind them / lined up / kicking, or going round them and ...
+PB_BS_NEAR_M = 2.5
+
+## Moonlight Greatsword R2 (user 2026-11-26: "He should know to reverse roll backstab the mlgs r2
+## bullet. Don't worry about the sword as much"). Its R2 (weapon 309: one-handed 89, two-handed 115)
+## swings the blade and then sends a wave down their facing. Recordings, 45 of them: the blade lands
+## 1.17-1.27 s in for 241; the wave lands 1.40-1.80 s in - 0.17-0.54 s after the blade's hurtbox ...
+SPEAR_CLASSES = (1000, 1100)             # r_weapon // 1000 in [1000, 1100): spears and pikes
+SPEAR_CONE_DEG = 80.0                    # only a thrust coming at his front
+SPEAR_BLOCK_HP = 150
+SPEAR_BLOCK_STAMINA = 40
+
+## Round the spear, not into it (user 2026-11-26: "He's running straight into the spear when he
+## really needs to run or strafe around it for the backstab"). Recordings 16:52-17:10: 62 spear hits
+## got him, 31 of them within 10 deg of dead ahead, and 31 while the block was walking him straight
+## at them. Against a spear the block circles: locked on, round toward their back at STRAFE_BS_R, ...
+WAVE_R2 = {309: (89, 115)}
+WAVE_ROLL_AT_S = 0.0                     # start the roll when this much is left before the blade's hurtbox
+WAVE_LATE_S = 0.4                        # ...or up to this long after it (the wave's last hits come at +0.54)
+WAVE_REACH_M = 9.0
+WAVE_CONE_DEG = 75.0
+WAVE_THROUGH_M = 4.5
+WAVE_FOLLOW_MS = 1200                    # the strafe backstab starts within this long of the roll (as the roll ends)
+
+## The strafe backstab kept dying the instant their hit landed (recordings 2026-11-26, 32 strafes
+## started on an R1: 25 cut by a roll / block after a median 0.37 s, 4 backstabs; against 10
+## backstabs from 18 started on a circling opponent, where nothing cuts it): taking the hit used up
+## the poise, so the "can he tank it" test turned false for the rest of that same swing and he rolled ...
+STRAFE_KEEP_DEG = 90.0
+
+## ...but only with the poise for it, unless he's nearly behind them already (live 2026-11-26 vs the
+## user's two-handed R1 chain: "30.0 poise dmg vs our 1: tanking it" - he kept strafing in front of
+## the 2nd and 3rd swings with no poise left; 60 of 78 hits in 13 rounds were those follow-ups, 24 of
+## them mid-strafe, 21.9k taken for 2.7k dealt). Without the poise the follow-up is blocked or ...
+STRAFE_BEHIND_DEG = 45.0
+FAST_BLADE_POISE = 30.0                  # where the poise table has nothing for their swing
+FAST_BLADE_M = 3.0                       # in neutral, this close: go for the strafe backstab
+FAST_BLADE_GAP_MS = 1000                 # between neutral attempts
+
+## Their backstab animation is playing and he isn't held in it - a backstab escape (user 2026-11-26:
+## "Bot King never rolls the backstab damage in a backstab escape when he really should. And he
+## should also wait for his opponent to return to idle from behind and go for a backstab").
+## Recordings since 11-24: 975 backstab animations on him; held 2.5 s+ in 604 (94% full damage - a ...
+ESCAPE_ROLL_FROM_MS = 100                # their backstab animation has run this long (not a one-tick blip)...
+ESCAPE_ROLL_UNTIL_MS = 2400              # ...and no later than this (a two-hit backstab's second hit)
+ESCAPE_ROLL_M = 3.5
+
+## Two backstabs in one round (user 2026-11-26: "the bot should be rewarded handsomely for getting
+## two backstabs in a round"): the second and every later one adds this to every choice still being
+## scored.
+SECOND_BS_BONUS = 1.5
+FOOTSIE_MIN_OUT_M = 0.4                  # bs_sprint_only: footsies stay at least this far outside their reach
+ROLL_IFRAME_S = 0.45
+
+## Reverse rolls (user 2026-11-24): "Stop reverse rolling perfectly like that. Angle the thumbstick a
+## bit left or right. Always roll towards an open area." Straight back is the easy read.
+REVERSE_ANGLE_DEG = (20.0, 35.0)
+DOWN_SETTLE_MS = 150                     # after a kick lands: let their data settle, then watch it
+OKI_FACE_DEG = 20.0
+
+## Kicks lead the target: aim where they'll be this long from now (user: "aiming his kicks perfectly
+## at the player every time").
+KICK_LEAD_S = 0.15
+KICK_AHEAD_M = 0.5                       # a backstab kick aims this far in front of their head (along their facing)
+STUN_ESCAPE_LEAD_MS = 25                 # press this much before the window opens (pad -> game frame)
+STUN_ESCAPE_HOLD_MS = 70                 # hold >= 2 game frames (30 fps) so the press registers
+POST_ROLL_MS = 1200                      # this soon after a roll an attack would be a roll-R1
+PUNISH_RUN_M = 1.5                       # whiff punish: run in this far past our reach, then R1
+RACE_EXTRA_M = 0.5                       # race from spacing range (hold + this) inward
+RACE_RADIUS_M = 1.1                      # circle this close (0.85 until 2026-11-27, user: "pivot bs with a
+
+## slightly wider berth" - his strafe backstab was catching it)
+RACE_STEP_DEG = 70.0                     # aim this far round them each tick
+RACE_MAX_MS = 2200
+
+## More aggressive neutral (user, 2026-11-25: "He just seems to be... passive?" during fights; half
+## its fight time was footsies or nothing): race sooner, run-backstab sooner, footsie tighter.
+RACE_IF_STATIC_MS = 600                  # (restart) race round them once they've stood still this long (was 1200)
+FOOTSIE_IN_M = 0.0                       # (restart) threaten: step to their reach + this (was 0.2)
+FOOTSIE_OUT_M = 1.0                      # (restart) bait: back out to their reach + this (was 1.4)
+WHIFF_RACE_M = 3.0                       # they whiffed this close: race for their back in their recovery
+FOOTSIE_PHASE_MS = (450, 1000)
+
+## Joggers (user 2026-11-26: "he follows me around without backstabbing me if I just jog around the
+## arena"). Recordings: with them jogging (3-4 m/s) within 3 m he was right behind them ~30% of the
+## time, yet FOOTSIE ran 38% ("race only when they sit still", 2026-11-23), LINE_UP walked (fell
+## behind), and RACE gave up once already behind them (no progress) and went to the turtle mix. Now: ...
+JOG_MPS = 2.3                            # their speed that counts as jogging
+JOG_CHASE_M = 5.0
+JOG_MAX_OFF_BACK = 100.0                 # we're within this of straight behind them (not in front)
+JOG_BEHIND_M = 0.7
+JOG_LEAD_S = 0.25
+JOG_WALK_IN_M = 1.3                      # this close to the spot: stop sprinting, run onto it (kick-ready)
+JOG_STOPPED_MS = 400                     # they stopped jogging this long: done
+JOG_MAX_MS = 5000
+RUN_BS_MIN_M = 1.5                       # run backstab when they come forward from this...
+RUN_BS_MAX_M = 5.0                       # ...to this far away
+RUN_BS_CLOSING_MPS = 1.8                 # (restart) their speed toward us that counts as "coming forward" (was 2.3)
+RUN_BS_KICK_M = 0.8                      # kick at contact (2026-11-23: kicks at 1.3 m all hit air in their face)
+RUN_BS_CONTACT_S = 0.12                  # ...or when we'd be there within this, at the current closing speed
+RUN_BS_BAIL_M = 2.0                      # they stop coming while we're still this far out: back to footsies
+RUN_BS_MAX_MS = 1500
+SPRINT_MIN_RUN_M = 2.2                   # only start a sprint with this much ground left (it can't stop short)
+ROLL_TAIL_S = 0.6
+SPRINT_HOLD_MS = 400                     # once B is held to sprint, hold it at least this long (a short tap rolls)
+RACE_BLOCK_MS = 160                      # hold block this long while setting off (reach max speed sooner)
+SPRINT_MIN_MS = 450                      # once sprinting, hold it at least this long (a short tap is a roll)
+RACE_LOCK_DEG = 40.0                     # this close to their back...
+RACE_LOCK_M = 1.4                        # ...and this near: lock on and take the backstab
+RACE_NO_PROGRESS_MS = 800                # not gaining on their back this long: go the other way
+
+## Lead a moving opponent (user 2026-11-27, strafing round him: "that last match was mostly just me
+## strafing and him struggling to get my back when he shouldn't. He needs to tune a bit so that he
+## can lead me (because latency), but he shouldn't be missing my back"). The unlocked trips round
+## them (race, sprint round, the last step into their back) aim at where they'll be: their velocity ...
+LEAD_BASE_S = 0.12                       # what he sees is this old, about (half the learned lag once it's known)
+
+## The lag is learned from the fight itself (user 2026-11-27: "literally look at the recording. Can
+## the bot learn from this?"). The recording of that match, 326 s of him strafing: his facing pointed
+## at where the bot had been 400-500 ms earlier (median 3-4 deg off; 29 deg off where the bot was at
+## that moment). So their back is opposite where he WAS one lag ago, and he gets it by sweeping round ...
+LAG_STEPS_MS = (100, 200, 300, 400, 500, 600, 700)
+LAG_KEEP = 0.97                          # smoothing of each candidate's error
+LAG_MIN_SAMPLES = 150
+LAG_SAVE_MS = 5000
+LAG_PRIOR_MS = 300.0
+
+## Lag-compensated defence (user 2026-11-28: "He's doing very badly against player_cd98d2. It's like
+## his counter bs game is just awful"): against an opponent whose measured lag is LAG_COMP_MIN_MS or
+## more, the "they're behind us" / circling / incoming-pivot / winning-the-race checks use their
+## position moved on by velocity x lag (at most LAG_COMP_MAX_MS of it, LAG_COMP_MAX_M of shift).
+LAG_COMP_MIN_MS = 300.0                  # (was 300 - user 2026-11-28: "always account for latency")
+LAG_ONE_WAY_FRAC = 0.5                   # their position on screen is about half the measured loop old
+LAG_COMP_MAX_MS = 600.0
+LAG_COMP_MAX_M = 1.5
+
+## Where their back is GOING to be (user 2026-11-27: "Why is he so bad at getting to my back? In PTDE
+## you DO sorta need to predict where your opponent's back is going to be"). While they're free to
+## turn, their facing follows where he was one lag ago - measured live against that player: 465-492
+## ms, 1-6 deg off. So their facing a moment from now is already known: toward where he was (lag - ...
+FACE_AHEAD_S = 0.2                       # steer by their facing this far ahead
+FACE_TRACK_ERR_DEG = 25.0                # ...while the lag fit is this good (they are turning with him)
+SWEEP_DEG = 130.0                        # from in front of them to a backstab spot
+SWEEP_RUN_MPS = 4.5                      # his speed on the way round
+RACE_RADIUS_MIN_M = 0.6
+PASS_MIN_MPS = 1.0                       # they're moving sideways at least this fast: pass against it
+LEAD_RUN_MPS = 5.0                       # his speed for the travel time
+LEAD_MAX_S = 0.45
+LEAD_MIN_MPS = 0.8                       # slower than this they're as good as standing
+LEAD_MAX_M = 1.2                         # never aim farther than this ahead of them
+BS_MID_SWING = True                      # kick their back while they're winding up / swinging too
+
+## Back out after every exchange (user 2026-11-27, "Yes, back out"): first 3 min of the bait he was
+## still within 2 m of them 61% of the time and took all 29 hits there, baiting 8% of the time - it
+## only applied from outside their reach. Now, in neutral and in front of them, he backs out to the
+## holding distance from inside their reach too (guard up, facing them); only from round their side ...
+BAIT_CHAIN_BACK_OUT = True
+
+## Overextension, not a swing (user 2026-11-27: "No, this is a bad idea. He needs to be able to bait
+## out of range and then sink a backstab when I've demonstrated overextension ... play keep away and
+## then punish my forward movement by using it to get to my back"). 1,821 sprint-ins from 1.8-5.5 m
+## in the 11-26/27 recordings: started while they were mid-swing and hadn't come forward -> 1-2% ...
+BAIT_OVEREXT_M = 1.2
+BAIT_OVEREXT_MS = 1000
+
+## ...and when the attempt goes wrong (same message: "If you mess up the backstab attempt, just block
+## the first hit and roll away from the second"): a hit blocked within BAIT_FAIL_MS of going in - or
+## any blocked hit this opponent usually follows up - is answered with a roll away, started within
+## BAIT_ROLL_OUT_MS, not with the guard held for the second swing (blocks let ~45% through).
+BAIT_FAIL_MS = 4000
+BAIT_ROLL_OUT_MS = 900
+
+## One plan, not several taking turns (user 2026-11-27: "He's not rolling away from the second hit on
+## a failed advancement, and he's seemingly going back and forth between trying to stay away and
+## overcommitting to ideas like he's on a timer. If you back him up to a wall and swing, he gets roll
+## caught and is easy to shake up for a backstab"). The 136 s of fighting before that: 17 s in the ...
+BAIT_HOLD_BLOCK = True
+
+## The opponent who vanishes (user 2026-11-27: "Why did the bot break right there?"). Three times
+## that afternoon (228718, 228850, 229097) the player he was fighting dropped out of the game's
+## character table for 5.04 s - the game counted them as having left the world - while their hits
+## kept landing: he took the nearest other player (standing outside the walls) for his opponent, ...
+GHOST_MS = 6000
+GHOST_NEAR_M = 10.0
+BAIT_FINISH_DEG = 70.0
+BAIT_FINISH_M = 2.0
+BAIT_ROLL_ROOM_M = 2.5
+BAIT_TURTLE_MS = 2500
+
+## Standing still is an opening too (user 2026-11-27: "He doesn't seem to realize that you can
+## backstab someone who's standing still"). The bait only went in on their forward movement, so an
+## opponent who just stood there - no swing, shield down - got baited forever (the turtle mix needs a
+## shield or the no-cast loop). Now, once they've stood BAIT_STILL_MS in neutral, he sprints round to ...
+BAIT_STILL_MS = 450
+STATIC_GRACE_MS = 250                    # movement shorter than this doesn't restart "they've stood still"
+BAIT_WALL_M = 3.0
+BAIT_MARGIN_M = 0.6                      # he holds this far outside their reach (their R1 carries them forward)
+BAIT_MIN_M = 2.6                         # ...and never closer than this
+BAIT_SAFE_M = 0.15                       # their swing started with him at least this far outside their reach: go
+BAIT_PUNISH_M = 5.0                      # ...and no farther than this
+BAIT_GUARD_STAMINA = 40                  # guard up while he waits, above this stamina
+BAIT_ROOM_M = 1.2                        # floor behind him needed to keep backing off
+BAIT_FLIP_MS = (900, 2200)               # he drifts sideways as he waits, changing direction this often
+
+## Archers: all bets are off (user 2026-11-28: "If the opponent has and has had a bow or crossbow
+## equipped for the past 5 seconds, all bets are off, and don't worry about the corner rules either:
+## just chase them around and press R1 if a backstab isn't available"). A bow (weapon class
+## 1200-1205) or crossbow (1250-1253) in either hand for ARCHER_HOLD_MS straight: no bait, no corner ...
+ARCHER = True
+ARCHER_HOLD_MS = 5000
+ARCHER_R1_M = 2.2
+
+## The R1 is a ghost hit as well (user, same day: "His normal R1s should also be ghost attacks"):
+## GHOST_HIT - R1 with the stick centred (pushed with it, unlocked, it'd be a kick), the stick away
+## from them for the windup, back into them for its last part. ...mixed with rolling attacks (user
+## 2026-11-28: "he should mix up his R1s with rolling attacks. Every rolling attack should start up ...
+KNIFE_BOW_MEMORY_MS = 60000
+
+## No way round to their back (user 2026-11-28: "he should be trying to max range jump attack me and
+## roll ghost attack me on these stairs if no viable path to a backstab exists because I'm blocking
+## the path to a backstab on these narrow ass stairs"): set each tick from outside (run_bot,
+## ledges.back_blocked: behind them and both their sides aren't safe ground). Then BLOCKED: max-range ...
+BLOCKED_ROLL_FRAC = 0.5
+
+## Darkroot: kicking them is the primary goal (user 2026-11-28: "He should also be making it his
+## primary goal to kick me. He should know that kicks go through walls, too"). Set from outside each
+## tick (run_bot: in the forest). Within KICK_FIRST_M he walks into kick reach and kicks (the turtle
+## routine's kick, which then races for their back), a tree / rock between or not - one every ...
+KICK_FIRST_M = 4.0
+KICK_FIRST_GAP_MS = (400, 900)
+
+## Up on a rock with them (user 2026-11-28: "he must kick me without falling off"): off the navmesh's
+## floor there's no telling where the edge is, and live the walk into kick reach and the block +
+## sprint round their back after every kick ran him off the little path each time. On a rock (set
+## from outside: run_bot, forest) the chase walks him along the path to ROCK_KICK_M; the brain only ...
+ROCK_KICK_M = 1.5
+ROCK_KICK_GAP_MS = (500, 900)
+BLOCKED_ROLL_M = 2.6
+BLOCKED_GAP_MS = (300, 700)
+BLOCKED_MAX_MS = 5000
+
+## The ghost turn, frame by frame (user 2026-11-28: "In the animation, there's an event called No
+## Turning. There's one at the beginning of the animation and one just before the hitbox comes out
+## for the attack. I need you to point the attack away from the opponent for most of the space in
+## between those two events, and then flick it back towards the opponent exactly one frame before the ...
+GHOST_TURN_WINDOWS = {354000: (0.533, 0.733), 354001: (0.533, 0.733), 354900: (0.3, 0.5)}
+GHOST_FRAME_S = 0.03333333333333333
+GHOST_FLICK_FRAMES = 1
+ARCHER_ROLL_FRAC = 0.5
+ARCHER_ROLL_M = 2.8
+STRAFE_SPRINT_FROM_M = 2.5               # a strafe backstab started from farther than this is the sprint round
+RELENTLESS_M = 9.0                       # relentless: the race for their back starts from this far
+
+## Brake at their back (live 2026-11-26, first 3 min of the sprint build: behind them 29 times for a
+## median 0.19 s, not facing them 63% of that - he came round at a sprint and went straight through;
+## 15 of 38 trips got within 45 deg, 2 kicks). A sprint can't be let go before SPRINT_MIN_MS (a short
+## B is a roll) and covers ~150 deg of the circle in that time, so it only starts with ...
+SPRINT_ROUND_MIN_DEG = 100.0             # sprint_round: start the sprint with at least this much of the way round left
+SPRINT_BRAKE_BEHIND_DEG = 65.0           # with the shoulder kick parked (G.SHOULDER_KICK off): brake here, turn into their
+
+## back - the build that landed 15 of 16 (20:48-21:04, 2026-11-26)
+SPRINT_BRAKE_DEG = 88.0                  # ...and past their shoulder line (within RACE_LOCK_M): brake, turn in - the
+
+## kick goes from there, at their hip (was 65: he doesn't need their back)
+RACE_PROGRESS_M = 2.8                    # ...and "not gaining on their back" only counts within this of them
+
+## User 2026-11-23: backstab attempts use the kick input ("kick confirm": the kick inputs give a
+## backstab when it's on, a kick when it isn't - an option select); no kicks in neutral from the
+## front; poke with plain R1s from the front/side instead.
+POKE_M = 2.0                             # user's pokes: within 2 m, from their front/side
+POKE_MIN_OFF_BACK = 60.0                 # (closer to their back than this is kick territory)
+POKE_EVERY_MS = (1200, 2500)
+
+## Incoming pivot (unlocked) backstab, from every recording to 2026-11-23: in the 0.5 s before a host
+## backstab they moved sideways across our line of sight at a median 2.1 m/s (other close neutral:
+## 0.3). Locked on we turn at lock-on speed and they run round us; unlocked, the stick turns us
+## faster (user).
+PIVOT_DETECT_M = 1.3
+PIVOT_LATERAL_MPS = 2.0
+TURN_COOLDOWN_MS = 800
+TURN_MAX_MS = 450
+TANK_KEEP_FRAC = 0.2                     # backstab-only build: trade only if this much HP is left after
+TANK_UNKNOWN_FRAC = 0.25                 # (damage not learned yet: assume this share of max HP)
+
+## Per-opponent tank learning (user 2026-11-25: "He's getting worse at avoiding damage and/or turning
+## received damage into a backstab"). Against player_783173 that night: 241 tank-and-pivot decisions, 14
+## backstabs, ~55k HP taken within 3 s of them - half of everything player_783173 did. Every tank is scored
+## (our backstab animation within TANK_EVAL_MS = it worked) into a running rate per opponent (hit ...
+TANK_EVAL_MS = 3000
+POISON_TICKS = 3                         # poison: this many small HP drops on them...
+POISON_TICK_MAX = 12                     # ...of at most this much (ticks are ~4)...
+POISON_TICK_GAP_MS = 700                 # ...at least this far apart (lag jitter bounces HP +-4)...
+POISON_WINDOW_MS = 4000                  # ...within this long
+POISON_OVER_MS = 2500                    # no tick this long: not poisoned any more
+TANK_PRIOR = 0.5
+TANK_RATE_KEEP = 0.85
+TANK_MIN_RATE = 0.25
+TANK_EXPLORE = 0.15
+
+## Kick punish rate (user 2026-11-26, "Yes, all three", after player_7cb19a won 135-19: 155 backstabs
+## on him in 71 min, 118 of them within 2 s of his own kick). A kick animation coming out = the
+## backstab didn't (a landed one goes straight to the backstab), so every one is a missed kick; it's
+## scored punished if we're backstabbed within KICK_PUNISH_MS (hit memory "kick_punish:<name>", kept ...
+KICK_PUNISH_MS = 2000
+KICK_PUNISH_KEEP = 0.93
+KICK_PUNISH_PRIOR = 0.1
+SEED_KICK_PUNISH = {'player_7cb19a': 0.31, 'player_928069': 0.21}
+PUNISHER_RATE = 0.2
+PUNISHER_MIN_P = 0.2
+OUTSIDE_M = 0.7                          # target this far outside the walkable area = beyond the walls
+CENTER_PULL_M = 2.0                      # spacing within this of a wall drifts toward the middle
+WHIFF_MARGIN_S = 0.25                    # punish only this long after their attack's hit time
+PROBE_EVERY_MS = (2000, 3500)            # neutral: step into their reach edge to bait a swing
+PROBE_MS = 400
+NO_STRAFE_AFTER_ROLL_MS = 800
+STRAFE_MIN_M = 1.6                       # no counter-strafing closer than this
+THREAT_ON = 0.3                          # threat net: warned before 80% of held-out backstabs, false
+
+## alarm 2.4% of the time (the old net: 98% but on 29% of the time)
+WAKEUP_NO_R1_MS = 1500                   # after getting up: no R1 of any kind (user: "never R1 on wake up")
+FOLLOW_M = 1.6                           # host neutral this close...
+FOLLOW_MS = 400                          # ...this long while we back off = they're following: roll out
+ESCAPE_ROLL_COOLDOWN_MS = 1500
+JAB_M = 0.9                              # pinned closer than this (or against a wall): R1 them
+VICTIM_ESCAPE_EVERY_MS = 600
+WAIT_OUT_M = 2.0                         # knocked down with them this close...
+WAIT_OUT_CHANCE = 0.4                    # (restart) ...sometimes don't wake up early (mixes up their timing)
+CLOSE_M = 1.2                            # host this close in neutral = backstab setup: get out
+DISENGAGE_COOLDOWN_MS = 1500
+
+[walls]   # ptde_ai/walls.py
+
+WALL_BS_M = 4.0                          # start from this close
+WALL_BACK_M = 0.8                        # no room for anyone this far behind them = back to the wall
+
+## Wall backstab, from the user's diagram (2026-11-24): "When the opponent is facing 180 degrees, you
+## face 0 degrees while standing shoulder to shoulder, relative to your opponent. The wall would
+## ideally be 90 degrees in this example. If bot king can slip a shoulder behind them because the
+## opponent is facing 190 degrees instead of 180, he can face 240 degrees and press r1 (he would ...
+WALL_SHOULDER_M = 0.6                    # shoulder to shoulder: this far from their centre
+WALL_SIDE_M = 0.5                        # the wall must be within this of that spot (we're wedged in)
+
+## (was 0.5. User 2026-11-26: "player_6c42f0 is abusing the wall" - recordings: half his
+## close-range time with his back within 1 m of a wall, where the bot raced for a back with no room
+## behind it (21%) or stood idle (30%, 17% of those ended in a hit on us), while the wall backstab -
+## 15% our backstab + 16% a hit on them vs 6% theirs + 11% on us there - ran 9%. Back to the wall is ...
+WALL_ARRIVE_M = 0.3
+WALL_CIRCLE_M = 1.0                      # go round them this far out when they're between us and the spot
+WALL_SLIP_DEG = 8.0                      # this far past their shoulder (190 vs 180): go
+WALL_TURN_DEG = 50.0                     # (old aim: F -+ this; replaced 2026-11-25, see below)
+
+## Wall backstab aim (user 2026-11-25): "he should first look at his opponent's back, then look 3
+## feet in front of his opponent's face before pressing kick". Once a shoulder's behind theirs: turn
+## to face their back (a point WALL_BACK_POINT_M behind their centre), stick centred for a flick,
+## then flick toward the point WALL_FACE_AIM_M (3 ft) in front of their face with R1 on the same ...
+WALL_BACK_POINT_M = 0.3
+WALL_FACE_AIM_M = 0.91                   # 3 feet
+WALL_LOOK_TOL_DEG = 15.0                 # facing their back to within this...
+WALL_LOOK_MAX_MS = 250                   # ...or this long turning, whichever comes first
+WALL_NUDGE_MS = 70                       # a tap along the wall toward their back (keeps us facing F+180)...
+WALL_NUDGE_GAP_MS = 230                  # ...then the stick centred, ready for an instant flick
+WALL_WAIT_MAX_MS = 2500                  # never slipped behind: give up for now
+WALL_R1_MS = 60
+WALL_BS_MAX_MS = 3500
+WALL_BS_GAP_MS = (1200, 2500)            # between attempts
+WALL_BS_GAP_BACK_MS = (1200, 2500)       # (was 500-1000: back to the normal gap, see WALL_SIDE_M)
+
+## 2026-11-26, from the recordings and the day's log: with their back to the wall his damage fell
+## ~75%; 690 wall-backstab starts, 143 "couldn't slip behind". Three fixes: (1) a wall 0.5-0.8 m
+## behind them gave no wedge spot AND no race - footsie only: with their BACK to the wall the wedge
+## spot may be up to WALL_BACK_M from it (only then - a wall off their side stays WALL_SIDE_M); (2) ...
+WALL_FAILS_MAX = 2
+WALL_PULL_MS = 4000
+WALL_PULL_M = 6.0
+
+## Corner campers (user 2026-11-24): back up and throw poison throwing knives until they leave the
+## corner by 0.2 m.
+CORNER_M = 2.2                           # within this of an arena corner (a polygon vertex)
+CORNER_STILL_MS = 1500
+
+## User 2026-11-25: "should wait until he's max lockon range before throwing knives". Max lock-on
+## range is 15 m (LockCamParam chrLockRangeMaxRadius, the default rows; the player NpcParam rows
+## leave lockDist 0 = default). The arena is ~13 x 9.4 m (16.1 m corner to corner), so from a corner
+## camper that's the far corner: back off toward it, locked on, to KNIFE_RANGE_M, or as far as the ...
+KNIFE_LOCK_RANGE_M = 15.0
+
+## Live 2026-11-25 at 14.5 m (user: "his max lock on range is slightly too far and it's breaking
+## him"): he let go of the stick at 14.5, slid on to 15.02-15.04 m, the lock broke there every time
+## (7 of 7), re-locking can't work past 15 m, so 5 lock tries, give up, charge, repeat - no throws.
+## Stop at 13.5 (he slides ~0.5 m), and walk back in if he drifts past KNIFE_DRIFT_M.
+KNIFE_RANGE_M = 13.5                     # (no longer the throw distance: see KNIFE_REACH_MARGIN_M)
+KNIFE_DRIFT_M = 14.0
+
+## User 2026-11-26: "he's backing up too far to throw poison knives and it's easy to exploit" -
+## supersedes "wait until max lock-on range". Vs player_7cb19a 71 back-offs, 67 ended with them
+## stepping out of the corner during the long walk, 4 poisoned. Now: locked on, back off only until
+## we're out of their reach (their spacing reach + KNIFE_REACH_MARGIN_M, at least KNIFE_MIN_M), and ...
+KNIFE_REACH_MARGIN_M = 1.5
+KNIFE_MIN_M = 4.0
+
+## Then (user 2026-11-26, after that went live): "he's now throwing knives from too close" - live:
+## back to 5.0 m, throw 1 at 5.4 m, they walked in, throw 2 at 3.3 m. So: back off to KNIFE_THROW_M
+## (between the 13.5 m that was too far and the 5 m that was too close), and if they close to within
+## KNIFE_REBACK_M of us between throws, back off again before the next one.
+KNIFE_THROW_M = 8.0
+KNIFE_REBACK_M = 6.0
+KNIFE_STALL_GAIN_M = 0.15
+KNIFE_STALL_MS = 600
+KNIFE_BACK_MAX_MS = 8000
+KNIFE_LEFT_M = 0.2                       # (corner-tracking hysteresis only: no longer a knife stop)
+
+## User 2026-11-26: "He should call off his poison throwing knives if the opponent begins to approach
+## him at all. Fuck the distance from the corner, focus on movement toward bot king." Replaces the
+## "left the corner by KNIFE_LEFT_M" stop: any closing speed above KNIFE_APPROACH_MPS (their own
+## movement toward us - our back-off doesn't count) held KNIFE_APPROACH_MS ends the knives, and they ...
+KNIFE_APPROACH_MPS = 0.5
+KNIFE_APPROACH_MS = 100
+
+## User 2026-11-25: "the poison throwing knives should happen anytime someone's been in the corner
+## for more than 5 seconds" (still or not, any distance: the knives back off first). Replaces
+## "standing still 1.5 s, from 3.5 m+"; the stop is now leaving the corner by 0.2 m (the user's words
+## from 2026-11-24) instead of moving 0.2 m from their spot, so moving about inside the corner ...
+KNIFE_CORNER_MS = 5000
+KNIFE_GAP_MS = 1300
+
+## Blocking in a corner (user 2026-11-24): "back up and throw poison knives until the opponent is
+## poisoned. Then, go for max range jumping attacks until they get away from the corner."
+POISONED_MS = 30000                      # count them as poisoned this long after it triggers
+
+## Max range (user 2026-11-26: "Those jumping attacks are not max range jumping attacks").
+## Recordings, 82 of his jumping attacks: started from 2.3 m (corner) / 2.0 m (turtles, some from
+## under 1 m) and he ended 0.85 m from them every time - he ran into them mid-leap. The leap alone
+## carries him 3.3 m when nothing's in the way (JUMP_MAX_M was 2.6), and the club lands beyond that. ...
+JUMP_MAX_M = 4.0                         # a jumping attack started from here just reaches them (the starting guess)
+JUMP_BAND_M = 0.35                       # ...jump from within this much inside that
+JUMP_STEP_M = 0.1
+JUMP_LAND_MS = 1500                      # landed or not is decided this long after the press
+JUMP_STOOD_M = 0.6                       # a miss only counts if they moved less than this
+CORNER_JUMP_GAP_MS = (350, 800)
+CORNER_JUMP_MAX_MS = 6000                # one max-range jump (getting to range included)
+
+## Corner campers (user 2026-11-24): "he's just plain R1ing corner campers when he should be jump
+## attacking them, kicking them, and angling for a wall bs". Mix-up per move (jumps only at a raised
+## shield; the wall backstab only with a good wedge spot); more jumps once they're poisoned.
+CORNER_MIX = {'wall': 0.4, 'kick': 0.35, 'jump': 0.25}
+CORNER_MIX_POISONED = {'wall': 0.25, 'kick': 0.25, 'jump': 0.5}
+
+## Locked on for every throw (user 2026-11-24: "HE NEEDS TO BE LOCKED ON WHEN THROWING KNIVES"): hold
+## R3 like the other lock-ons, check the game's lock flag, press again if it didn't take, re-lock if
+## it drops, and never throw unlocked. Knife swap speed (user 2026-11-26: "He needs to do his
+## throwing knife swap way fucking faster"). Live it took 1.9 s from ready to the first throw: two ...
+KNIFE_CYCLE_GAP_MS = 70                  # d-pad up this long between presses (2 frames: the game always sees it up)
+KNIFE_FIRST_MS = 100
+KNIFE_LOCK_HOLD_MS = 50
+KNIFE_LOCK_RETRY_MS = 400
+KNIFE_LOCK_TRIES = 5
+KNIFE_TAP_MS = 120
+KNIFE_MAX = 20
+KNIFE_MAX_MS = 40000
+KNIFE_COOLDOWN_MS = 4000
+KNIFE_EMPTY_BACKOFF_MS = 300000
+
+## Who's cornered (user 2026-11-25: "he keeps thinking player_783173 is in the corner when he isn't or bot
+## king himself is in the corner"). The corner tactics only asked "are THEY within CORNER_M of a
+## corner?" - so with the bot pinned in a corner and them on top of him, they counted as camping it
+## (knives: backing off into the walls). Now they're cornered only if they're deeper in that corner ...
+CORNER_DEPTH_M = 0.5
+
+## Trapped in a corner (user 2026-11-25): "When he himself is trapped in a corner, mix up rolling
+## attacks and kicks". Rolling attacks roll toward the side with more room (past them, out).
+TRAPPED_M = 2.5                          # (was 3.0, and anywhere within CORNER_M of the corner: 2026-11-26 "he
+TRAPPED_CORNER_M = 1.5                   # needs to stop doing roll attacks randomly at the wall" - a real trap only)
+TRAPPED_MIX = {'roll': 0.5, 'kick': 0.5}
+
+## ...per opponent (user 2026-11-26, "Yes, all three"): player_7cb19a backstabbed 30% of these kicks.
+## The kick share drops with their missed-kick punish rate (brain.kick_punish_rate): 0.5 at 0, down
+## to TRAPPED_KICK_MIN at TRAPPED_PUNISH_ZERO (kicks ~23% of picks vs player_7cb19a, ~43% vs most, so
+## the roll is never a sure thing).
+TRAPPED_KICK_MIN = 0.15
+TRAPPED_PUNISH_ZERO = 0.4
+TRAPPED_GAP_MS = (300, 900)
+
+## Wall/corner situations (situation(); not used for decisions yet)
+NEAR_WALL_M = 1.2                        # this close to a wall = on the wall
+CLOSE_QUARTERS_M = 3.0
+
+[homing]   # ptde_ai/homing.py
+
+HOMING_MS = 20000                        # "deployed hcsm within the last 20 seconds"
+HOMING_FAMILIES = {24: 'soulmass', 26: 'pursuers'}
+LEARNED_FAMILY = 0                       # family-00 casts from a learned HCSM user
+BURST_HITS = 3                           # this many hits on us...
+BURST_MS = 400                           # ...within this long = a homing volley
+HCSM_USER_MIN = 0.5
+SEED_HCSM_USERS = ('player_783173',)             # seen live 2026-11-25
+LOCK_WINDOW_MS = 600
+LOCK_FACE_DEG = 25.0
+STRAFE_FLIP_MS = (600, 1100)             # strafe one way this long, then the other
+STRAFE_AWAY_DEG = 60.0                   # strafe heading: this far off straight away from them
+FAR_ENOUGH_M = 13.0                      # this far: just strafe (the orbs reach ~10 m)
+SPRINT_IN_M = 7.0                        # closer than this: sprint away
+ROLL_GAP_MS = 700                        # roll again this soon (the roll's cancel point)
+ROLL_TAP_MS = 60
+ROLL_STICK_MS = 300
+
+## per kind: (close = start rolling within this, rolls when they're locked on and close)
+KIND = {'soulmass': {'close': 3.5, 'rolls': (3, 4)}, 'pursuers': {'close': 5.0, 'rolls': (4, 5)}}
+
+[outcomes]   # ptde_ai/outcomes.py
+
+WINDOW_MS = 2500
+BS_BONUS = 1.0
+BS_TAIL_MS = 300                         # after our backstab animation ends, keep counting this long (its damage)
+BS_MAX_EXTRA_MS = 4000                   # but never hold a choice open more than this past WINDOW_MS
+TANK_WEIGHT = 0.5                        # share of the damage a hit we poise through costs
+STUN_LOOK_MS = 300                       # a stun / knockdown starting this soon after the HP drop: the hit stunned us
+REWARD_CLIP = 2.5
+
+## The reward is backstabs (user 2026-11-26: "Change the learner's reward to backstabs landed and
+## eaten"; "the backstab is the most important thing in this game. Everything bot king does must
+## serve his hunger for backstabs"): +BS_BONUS for one he lands, -BS_BONUS for one he eats. Damage
+## dealt and taken no longer counts (DAMAGE_WEIGHT 0; it's still added up for the log line): scored ...
+DAMAGE_WEIGHT = 1.0
+
+## Losing the round (user 2026-11-26: "The penalty he gets for dying? Yeah, he should get the same
+## penalty for hitting 1HP"): dropping to 1 HP ends the round for most players
+## (fightlog.ROUND_OVER_HP), so it costs the same as dying - ROUND_LOST on top of the clipped reward,
+## either way. Dying from 1 HP (Dragon Blood / 1 HP mode) counts too; sitting at 1 HP doesn't count ...
+ROUND_LOST = 2.0
+SHRINK = 2.0                             # how many examples the next level up is worth
+
+[kicktune]   # ptde_ai/kicktune.py
+
+FEATURES = ('bias', 'dist', 'dist2', 'ang', 'ang2', 'facing', 'turn', 'speed', 'rolling', 'recovering', 'windup')
+PRESS_P = 0.35                           # press at or above this chance
+FLOOR_P = 0.15                           # below this, hold while it's improving (still capped by HOLD_MAX_MS)
+HOLD_MAX_MS = 300                        # never hold a kick longer than this
+LANDED_WITHIN_MS = 300                   # the backstab animation shows up within this after the press
+BS_ANIM_TYPE = 225                       # our animation_type while backstabbing
+OPP_PRIOR = 25.0                         # per-opponent weights: pull toward the shared ones (in examples)
+
+## so a crash/restart loses nothing
+ONLINE_LR_FOE = 0.05                     # after every kick: nudge that opponent's model toward what just happened
+ONLINE_LR_SHARED = 0.01                  # ... and the shared one, a little
+
+[adapt]   # ptde_ai/adapt.py
+
+
+## Each style is a set of dial values for the brain (brain.DEFAULT_STYLE has the defaults).
+NEUTRAL_STYLES = {'balanced': {}, 'pressure': {'race_static_ms': 300, 'run_bs_closing': 1.5, 'footsie_in_m': -0.2, 'footsie_out_m': 0.6}, 'bait': {'race_static_ms': 1200, 'run_bs_closing': 1.8, 'footsie_in_m': 0.3, 'footsie_out_m': 1.4}, 'racer': {'race_static_ms': 200, 'run_bs_closing': 2.2}} # (restart)
+WAKEUP_STYLES = {'quick': {'wait_out_chance': 0.1}, 'mix': {'wait_out_chance': 0.4}, 'stay': {'wait_out_chance': 0.8}} # (restart)
+PRIOR_CAP = 6.0                          # pooled results count as at most this many fights' worth for a newcomer
+FADE = 0.985                             # per opponent: each new result shrinks the old ones a little
+
+## (people change how they play: ~70 exchanges of memory)
+FADE_ALL = 0.999                         # the record against everyone absorbs every player's results and
+
+## keeps ~1000 exchanges (user 2026-11-24: profiles feed the general model)
+EXCHANGE_RANGE_M = 6.0
+DAMAGE_MIN = 120                         # HP lost that counts as "something happened"
+RESOLVE_MS = 1500                        # after the first damage, keep counting this long (trades)
+EXCHANGE_MAX_MS = 25000
+REST_MS = 1500                           # gap between exchanges
+WAKE_SAFE_MS = 2500
+BS_REWARD = 0.9                          # an exchange where we land a backstab scores at least this
+SETUP_STABLE_MS = 5000                   # a weapon held this long counts as their setup (quick swaps don't)
+
+[escape]   # ptde_ai/escape.py
+
+TRAVERSAL_TRINKET = 276
+DUGOUT_RADIUS = 10.0                     # metres, horizontal (6 m: live 2026-11-28 he stood at 7.0 m, still in the dugout, and the arena walk began; the arena floor is 20+ m away and 4.5 m lower)
+DUGOUT_HEIGHT_TOL = 2.0
+SETTLE_MS = 2500                         # after reloading, before pressing anything
+PRESS_MS = 120
+CYCLE_MS = 34                            # d-pad down tap: one game frame (user 2026-11-26: "He can switch items as fast as 30 inputs per second")
+AFTER_CYCLE_MS = 34                      # (restart) (was 700: "he does not need to be that slow with his inputs")
+LEAVE_MS = 8000                          # trinket used: should be out of the dugout by then
+NO_ANIM_RETRY_MS = 1200                  # no item animation at all by then: the press was lost, press again
+
+## (live 2026-11-24 a press right after a summon was ignored and the bot waited the full 8 s before
+## retrying: 13 s to reach the dugout)
+WRONG_ITEM_MS = 2000                     # an item was used and we haven't teleported by now: not the trinket
+
+## (it teleports ~1.5 s after the press; user 2026-11-25: "do not wait")
+ARRIVE_RADIUS = 1.0
+WALK_TIMEOUT_MS = 40000
+
+## At home, waiting with his sign: if he's ended up away from the arena centre (user 2026-11-26: "he
+## keeps drifting in the corner"; "Yes, recentre him"), walk back to it before anything else is
+## pressed. Only out in the arena, never from the dugout, and not while a sign press / dialog is in
+## progress.
+HOME_DRIFT_M = 2.0                       # this far from the centre: go back
+HOME_ARRIVE_M = 0.6                      # ...to within this
+HOME_WALK_MS = 15000                     # give up after this (something's in the way): sign where he is
+MAX_TRIES = 3
+VERIFY_TRIES = 3                         # unreadable screenshots before falling back to the count
+VERIFY_RETRY_MS = 3000                   # dugout, count not trusted, screen unreadable: look again this often
+OUT_SETTLE_MS = 800                      # at 1 HP: let the hit / knockdown play out first
+
+## Dugout queue (user, 2026-11-25): "If there is only one player in the arena at least ten seconds
+## after bot king returns to the dugout, return to the arena, bow, and fight again. Do not enter the
+## arena if there are two players in it already." (3-4 player fight club; one-on-one never queues.)
+DUGOUT_MIN_MS = 10000                    # in a fight club, wait at least this long in the dugout
+TURN_CLEAR_MS = 4000                     # <= 1 player in the arena this long (not one stale read) before we go
+
+## (was 1000; user 2026-11-26: "he's also teleporting to the arena prematurely" - the count dips when
+## someone dies / steps over the wall line for a moment) Landed in the arena and two players are in
+## it after all (someone else took the turn at the same moment): straight back out (user 2026-11-26:
+## "he should never be in the arena when there are already two players in it"). Queue order (user ...
+AHEAD_WAIT_MS = 15000
+
+## A player's character can drop out of the game's character table for several seconds while they are
+## still fighting (live 2026-11-26 10:04 and 10:11: "a player left the world", the arena count read
+## one for 4 s, he went in, and a second later there were two again - player_632911 had been gone from the
+## table for 7 s and was back; user: "he once again disrupted a fight"). After any drop in the number ...
+WORLD_DROP_HOLD_MS = 15000
+CROWD_WATCH_MS = 20000                   # this long after landing / arriving... (was 8000: also covers a trip out that gave up)
+CROWD_STABLE_MS = 1000                   # ...two others in the arena for this long: back to the dugout
+ARRIVAL_LOOK_MS = 1500                   # summoned: look at who's in the arena this long after arriving
+ARRIVAL_QUEUE_MS = 30000                 # (never later than this)
+ARRIVAL_STABLE_MS = 1000                 # ...and the count must hold at 2+ this long (not one stale read)
+ARRIVAL_DECIDE_MS = 3500                 # no steady 2+ by now: stay and fight (only ever on arrival)
+
+## Each quick item has its own use animation (seen live 2026-11-25), so whatever plays after a "use"
+## press says which item is really selected - the count fixes itself after one press instead of
+## looping on the wrong item (live: "Dragon Blood" presses that used the trinket / threw knives, and
+## a knife throw taken for the sign going down). A d-pad press only after he's been idle this long ...
+IDLE_SETTLE_MS = 300
+RESTORE_AFTER_MS = 250                   # putting the soapstone back isn't urgent: this long after the press before a "use"
+USE_ANIMS = {7570: 'soapstone', 7581: 'trinket', 7582: 'trinket', 7540: 'knives', 7595: 'dragon', 7596: 'dragon', 7597: 'dragon', 7501: 'humanity'}
+
+[redsign]   # ptde_ai/redsign.py
+
+PRESS_MS = 120                           # how long to hold "use item"
+CONFIRM_MS = 1500                        # use-item animation must start within this
+RETRY_MS = 5000                          # wait after an unconfirmed press
+RETRY_AFTER_WRONG_MS = 2500              # wrong item used: retry once its animation's over
+RESIGN_MS = 240000                       # re-place the sign this often while waiting
+AFTER_DUEL_MS = 13000                    # settle time after returning home (after a death the reload into
+
+## the dugout came ~9.5 s later: an 8 s wait signed just before it) With a sign down: check it's
+## really still there this often (A, then the soapstone). On the arena mod the soapstone just puts it
+## down again - no "Cancel summon sign?" box - so the check can't tell, and every 2 min it was
+## re-placing a sign that was there (user 2026-11-25: "He keeps placing his sign even though it's ...
+CHECK_MS = 300000
+ACK_MS = 120                             # A press that clears a message box ("Failed to join session")
+AFTER_ACK_MS = 800
+
+## Replacing a sign that's still down (live 2026-11-26 screenshot of a check: A shows our own sign's
+## banner, the soapstone opens "Cancel summon sign?" with CANCEL highlighted, and the B closed it -
+## so the sign was never replaced). Now: stick left to OK, A to cancel the sign, then place a fresh
+## one through the normal placement (confirmed by its use animation).
+REPLACE_LEFT_MS = 150                    # stick left: CANCEL -> OK
+REPLACE_A_AT_MS = 300                    # then A on OK...
+REPLACE_A_MS = 120
+REPLACE_DONE_MS = 1500                   # ...and the box is gone by now: sign removed, place a new one
+
+## The stick-left that picks OK also walks him a step that way whenever the box takes it late, and
+## always the same way (user 2026-11-26: "he keeps drifting in the corner because when he moves to
+## replace his sign, he's moving in the same direction all the time"). So once the box is gone he
+## walks back: stick right until he's back where he stood (to REPLACE_BACK_M), giving up after ...
+REPLACE_BACK_M = 0.08
+REPLACE_BACK_MS = 700
+MAX_FAILS = 3
+TRAVERSAL_TRINKET = 276                  # arena mod: leaves the dugout (see escape.py)
+POISON_KNIFE = 291                       # thrown at corner campers (brain.Atk.KNIVES)
+HUMANITY = 500                           # healing while invading (user 2026-11-28)
+DRAGON_BLOOD = 217                       # the arena's 1 HP mode item (user, 2026-11-25: 4th quick slot)
+HUMANITY = 500                           # heals to full while invading (user 2026-11-28: 5th quick slot)
+
+[greet]   # ptde_ai/greet.py
+
+MIN_ARRIVE_MS = 4500                     # after the summon starts: loading + materialising
+START_DELAY_MS = 1000                    # then this long idle with the host in view
+FORCED_DELAY_MS = 200                    # round-end / back-from-the-dugout bow: already in the arena, no arrival to wait out
+FACE_GIVE_UP_MS = 4000                   # can't face them in this long: skip the bow (never bow facing away)
+FACE_HOLD_MS = 150                       # facing them this long (stick centred) before the bow
+FACE_DEG = 20.0
+
+## Turning on the spot: full-strength stick pulses. Live 2026-11-24 the bot pushed the stick at 35%
+## for 4 s and never moved or turned (inside the game's dead zone), then skipped every bow (user: "he
+## stopped bowing at spawn"). A short full push turns the character; the rest lets it stop so it
+## doesn't walk off (or into the host).
+FACE_PUSH_MS = 70
+FACE_REST_MS = 80
+MENU_WAIT_MS = 350                       # gesture menu opening (faster, user 2026-11-25)
+VERIFY_MS = 1200                         # bow animation must start within this after A
+BOW_MS = 4000                            # the bow (a00_6800): cancellable from 2000 ms (TAE); +2 s so it plays out (user 2026-11-28)
+CLOSE_MS = 400                           # B to close a menu that may be open, before retrying
+MAX_TRIES = 3
+TIMEOUT_MS = 25000                       # from the summon starting
+ATTACK_CONE_DEG = 45.0                   # a swing counts as aimed at us only if they face us this squarely
+
+[heal]   # ptde_ai/heal.py
+
+TAP_MS = 100
+
+## Faster (user, 2026-11-25: "he should be able to execute these inputs faster"). Live the whole
+## Blessing took ~4 s, and the third B backed out past the menu into a BACKSTEP (a00_0680) every
+## time: after the item's used the menu is two levels deep (item list, main menu), so two Bs.
+MENU_OPEN_MS = 400                       # after Start, before the first A
+PRESS_GAP_MS = 300                       # between A presses (the use animation shows ~70 ms after the A)
+MAX_A = 6
+SETTLE_MS = 200                          # drinking (a00_7500): close the menu now - Bs go to the menu, and the
+
+## drink can't be cancelled before 1800 ms anyway (TAE)
+CLOSE_PRESSES = 2                        # item list -> main menu -> closed (a third B was a backstep)
+CLOSE_GAP_MS = 200
+FAIL_BACKOFF_MS = 300000                 # nothing healed: don't try again for a while
+ABORT_BACKOFF_MS = 8000                  # a fight cut it short: not again straight away
+FAR_M = 15.0                             # an opponent further than this isn't a fight in progress
+ROUND_BREAK_MS = 12000                   # after a round ends (someone at 1 HP): heal in this break
+NO_FOE_MS = 8000                         # no fightable player within FAR_M this long = no fight on
+HIT_HP = 5                               # our HP dropping more than this = they're fighting us
+MIN_MISSING_FRAC = 0.1                   # heal when this much HP is missing
+SETTLE_BEFORE_MS = 500                   # between fights AND standing idle this long before opening the menu
+
+[roundend]   # ptde_ai/roundend.py
+
+
+## Won the round: first to the far corner of the arena - the one furthest from where the trinket
+## lands people - then the Blessing and the bow (user 2026-11-26: "He should always go to the far
+## corner of the arena (the one furthest from the teleport point) when he wins a round and before
+## bowing").
+CORNER_INSET_M = 1.2                     # stand this far in from the corner itself
+CORNER_ARRIVE_M = 0.8
+CORNER_MAX_MS = 9000                     # not there by now: carry on from where he is
+STOP_SETTLE_MS = 200                     # idle this long before opening the menu (faster, user 2026-11-25)
+STOP_MAX_MS = 6000                       # never idle for a menu: skip the Blessing, just bow
+HEAL_MAX_MS = 9000                       # the Blessing (menu, drink, back out) can't take longer
+BOW_NO_TARGET_MS = 3000                  # nobody to bow to this long: skip the bow
+
+## The swing that ended the round is still playing when the ritual starts: live 2026-11-25 every
+## ritual in a 3-player fight club was 'cut short (stop): they're swinging at us' the same tick, so
+## the bot never went to the dugout (user: "He's not going to the dugout in between rounds").
+SWING_GRACE_MS = 1500                    # ignore their swing this long after the round ends
+
+[dragonblood]   # ptde_ai/dragonblood.py
+
+DRAGON_BLOOD_ITEM = 217
+DRAGON_BLOOD_ON = 3042                   # SpEffect while it's on
+PRESS_MS = 120
+CONFIRM_MS = 3500                        # 3042 must show up / go within this after the press
+MAX_TRIES = 3
+
+[dismiss]   # ptde_ai/dismiss.py
+
+ACK_MS = 120
+DELAYS_MS = (1500, 3000)
+B_AFTER_MS = 600                         # at home: B this long after each A (user 2026-11-28: the A read a message off the ground
+
+[itemack]   # ptde_ai/itemack.py
+
+TRAVERSAL_TRINKET = 276
+WAIT_MS = 15000                          # back home: longest wait for the trinket to come back before giving up
+PRESSES_MS = (600, 1600)                 # A presses after the trinket shows up again (the second is a backup)
+DONE_MS = 2200                           # after the trinket shows up: home routines go ahead
+HOLD_MS = 120
+READ_MS = 250                            # quick-slot reads while waiting
+
+[humanity]   # ptde_ai/humanity.py
+
+HUMANITY_ITEM = 500
+FAR_M = 10.0                             # nobody (host or phantom) closer than this
+MIRROR_CLEAR_M = 15.0                    # mirror heal: no other phantom (besides the host) this close to us
+PRESS_MS = 120
+CONFIRM_MS = 3500                        # HP must go up within this after the press
+
+## A mirror heal is "at the same time" or not at all (user 2026-11-28: "he did it after the host
+## healed instead of what you could practically call 'at the same time'. He should abort this idea if
+## he is stuck in an animation"): live he saw the host's Humanity while still lying in their
+## backstab, got up and pressed 2.2 s later. Now it only starts when he's free to act (the caller ...
+MIRROR_LATE_MS = 500
+MAX_TRIES = 3
+FAIL_BACKOFF_MS = 60000                  # nothing healed after MAX_TRIES (out of Humanity?): not again for a while
+MIN_MISSING_HP = 1                       # "not at full hp"
+
+## "Couldn't use" (a00_7510, type 21): the game refused the selected item. As a red phantom the only
+## quick item it refuses is the Red Sign Soapstone (EquipParamGoods enable_black 0; Humanity's is 1)
+## - the trinket's slot is empty mid-invasion. Live 2026-11-28 three Humanity presses all played
+## 7510: the pre-select's d-pad presses (sent mid-fight) hadn't all registered. So a refusal = the ...
+COULDNT_USE_ANIM = 7510
+COULDNT_USE_TYPE = 21
+BACKSTAB_ANIM = 225                      # the backstabber's animation type

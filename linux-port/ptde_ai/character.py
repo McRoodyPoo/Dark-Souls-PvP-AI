@@ -43,6 +43,14 @@ TIMER_RESYNC_MS = 150
 REQUIRED = ("loc_x", "loc_y", "rotation", "animation_type", "hp")
 
 
+
+def backstab_anim(anim_id3: int) -> bool:
+    """anim_id3 holds the being-backstabbed animation (a00_9420, 264401, ...: all < 600000 in the
+    recordings). It can also read garbage - 676745310 stuck on player_f9016f for 82 s live 2026-11-28 after
+    our backstab, so the bot thought he was on the floor and only followed him around (OKI over and over);
+    6226035, 185071680, ... elsewhere - so only a real animation id counts."""
+    return 0 < anim_id3 < 1_000_000
+
 @dataclass
 class Character:
     is_player: bool
@@ -115,7 +123,7 @@ class CharacterTracker:
         c.anim_id = v.get("anim_id", -1)
         c.anim_id2 = v.get("anim_id2", -1)
         c.anim_id3 = v.get("anim_id3", 0)
-        c.in_backstab = c.anim_id3 > 0
+        c.in_backstab = backstab_anim(c.anim_id3)
         c.velocity = v.get("velocity", 0.0)
         c.locked_on = bool(v.get("locked_on", 0))
         # a bitfield: 0x80 = two-handed (katana 160 / 0, Great Club 192 / 32 measured 2026-11-23).

@@ -120,6 +120,22 @@ def test_stick_takes_back():
     assert h.update(state(lx=0.8), 800) == MANUAL
 
 
+def test_controller_reconnect_doesnt_take_control():
+    """Live 2026-11-25 ("The bot seems to be broken"): the user's Xbox controller reconnected over
+    Bluetooth on its own and the bot handed control to "you" that second - then stood idle for 13
+    minutes. A (re)connect is ignored until the pad sits idle, then 1 s more; real input after that
+    still takes over, and the log says what it was."""
+    h = Handoff(start_as_bot=True)
+    assert h.update(state(), 0, connects=0) is None and h.mode == BOT       # no controller yet
+    assert h.update(state(lx=-1.0), 100, connects=1) is None              # reconnect burst
+    assert h.update(state(CROSS), 300, connects=1) is None and h.mode == BOT   # still not idle
+    assert h.update(state(), 500, connects=1) is None                      # idle now
+    assert h.update(state(lx=0.9), 1200, connects=1) is None and h.mode == BOT   # within 1 s
+    assert h.update(state(), 1600, connects=1) is None
+    assert h.update(state(R1), 1700, connects=1) == MANUAL                 # a real press: you
+    assert "buttons" in h.why, h.why
+
+
 if __name__ == "__main__":
     tests = [(k, v) for k, v in globals().items() if k.startswith("test_")]
     failed = 0

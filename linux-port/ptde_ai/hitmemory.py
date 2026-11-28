@@ -16,6 +16,7 @@ PATH = Path(__file__).resolve().parent.parent / "models" / "hit_damage.json"
 class HitMemory:
     def __init__(self, path: Path | None = PATH):
         self.path = path
+        self._forgotten: set[str] = set()          # keys dropped with forget(): never merged back from disk
         self.table: dict[str, float] = {}
         if path is not None and path.exists():
             try:
@@ -91,6 +92,17 @@ class HitMemory:
     def reach(self, weapon_id: int) -> float | None:
         return self.table.get(f"reach:{weapon_id // 1000}")
 
+    def forget(self, keys) -> int:
+        """Drop these keys for good: out of the table now, and not merged back from disk at the next
+        save (2026-11-26: a plain `del` came back 5 s later - maybe_save merges the file in)."""
+        keys = [k for k in keys if k in self.table]
+        for k in keys:
+            del self.table[k]
+        self._forgotten.update(keys)
+        if keys:
+            self._dirty_since = self._dirty_since or time.monotonic()
+        return len(keys)
+
     def maybe_save(self, force: bool = False) -> None:
         if self.path is None or self._dirty_since is None:
             return
@@ -102,11 +114,19 @@ class HitMemory:
             except (OSError, ValueError):
                 disk = {}
             for k, v in disk.items():
+                if k in self._forgotten:
+                    continue                                   # (dropped on purpose: don't merge it back)
                 if k.startswith(("reach", "reach0")) and k in self.table:
                     self.table[k] = max(self.table[k], v)      # reach: farthest wins
                 else:
                     self.table.setdefault(k, v)
-            tmp = self.path.with_suffix(".tmp")
-            tmp.write_text(json.dumps(self.table, indent=1, sort_keys=True))
-            tmp.replace(self.path)
+            # (a tmp of our own, and a failed save just waits: 2026-11-27 two processes sharing
+            # "hit_damage.tmp" renamed it away under each other - FileNotFoundError mid-fight)
+            import os
+            tmp = self.path.with_suffix(f".{os.getpid()}.tmp")
+            try:
+                tmp.write_text(json.dumps(self.table, indent=1, sort_keys=True))
+                tmp.replace(self.path)
+            except OSError:
+                return
             self._dirty_since = None

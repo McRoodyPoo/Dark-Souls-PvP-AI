@@ -22,6 +22,7 @@ ENEMY = {
     # through the same map-data -> position struct DS-Gadget uses (X 0x10, Z 0x18).
     "loc_x":            ([0x4, 0x4, 0x28, 0x1C, 0x10], "f32"),
     "loc_y":            ([0x4, 0x4, 0x28, 0x1C, 0x18], "f32"),
+    "loc_h":            ([0x4, 0x4, 0x28, 0x1C, 0x14], "f32"),   # height (Darkroot chase, 2026-11-27)
     "rotation":         ([0x4, 0x4, 0x28, 0x54, 0x34], "f32"),
     "animation_type":   ([0x4, 0x4, 0x28, 0x54, 0x1EC], "u16"),
     "hp":               ([0x4, 0x4, 0x2D4], "u32"),
@@ -41,6 +42,11 @@ ENEMY = {
     "chr_type":         ([0x4, 0x4, 0x70], "i32"),
     "team_type":        ([0x4, 0x4, 0x74], "i32"),
     "entity_id":        ([0x4, 0x4, 0x208], "u32"),     # event entity ID (NPCs; see NPC_TARGETS)
+    # Poison resist points left / max (ChrIns +0x300 / +0x310: the user's DARKSOULS.CT "Current /
+    # Max Poison RP" on pHero; same struct for every character, checked live 2026-11-24). They
+    # run down as poison builds up; poisoned when they hit 0.
+    "poison_rp":        ([0x4, 0x4, 0x300], "u32"),
+    "poison_rp_max":    ([0x4, 0x4, 0x310], "u32"),
 }
 
 # Our own position from the character table (same struct as the enemy's): updates
@@ -98,6 +104,9 @@ def npc_target(chr_type, entity_id) -> str | None:
 # "A1 ? ? ? ? 8B 40 34 53 32 DB 85 C0" +1 -> 0x1378700, struct = [[base]+8].
 CHAR_DATA2_BASE = MODULE_BASE + 0xF78700
 QUICK_ITEMS = {f"item{i + 1}": ([0x8, 0x288 + 4 * i], "i32") for i in range(5)}
+# Equipped rings, same struct (0x280 / 0x284 just before the quick items; read live 2026-11-27:
+# 143 Favor and Protection, 117 Hornet). Ids: 103 Cat Covenant Ring, 117 Hornet Ring.
+RINGS = {"ring1": ([0x8, 0x280], "i32"), "ring2": ([0x8, 0x284], "i32")}
 RED_SIGN_SOAPSTONE = 101         # goods id (also metal-crow's RedSoapstone)
 
 PLAYER = {
