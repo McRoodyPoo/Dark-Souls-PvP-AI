@@ -554,7 +554,7 @@ LAG_PRIOR_MS = 300.0
 ## his counter bs game is just awful"): against an opponent whose measured lag is LAG_COMP_MIN_MS or
 ## more, the "they're behind us" / circling / incoming-pivot / winning-the-race checks use their
 ## position moved on by velocity x lag (at most LAG_COMP_MAX_MS of it, LAG_COMP_MAX_M of shift).
-LAG_COMP_MIN_MS = 300.0                  # (was 300 - user 2026-11-28: "always account for latency")
+LAG_COMP_MIN_MS = 0.0                    # (was 300 - user 2026-11-28: "always account for latency")
 LAG_ONE_WAY_FRAC = 0.5                   # their position on screen is about half the measured loop old
 LAG_COMP_MAX_MS = 600.0
 LAG_COMP_MAX_M = 1.5
