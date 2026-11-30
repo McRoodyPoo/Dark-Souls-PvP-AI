@@ -19,8 +19,8 @@ controls. "Roll through this attack" is a rule, and is not given.
 
 ## 2. Why not carry on with King
 
-- 185 rules, 56 about kicks and 23 about poise or tanking: a playbook for one build ("Have a Mom
-  Great Club"), not for Dark Souls. A different build makes most of them false.
+- 185 rules, 56 about kicks and 23 about poise or tanking: a playbook for one build (Havel /
+  Mask of the Mother Great Club), not for Dark Souls. A different build makes most of them false.
 - 255-269 against everyone else and 36-380 against the user on the build the rules were written for.
 - His only learning was a score table over five hand-named responses, graded on a reward that was
   redesigned three times in two days and wiped twice. A session the user set up to teach him the
