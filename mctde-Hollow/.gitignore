@@ -1,0 +1,17 @@
+# game files never go in the repo (see hollow/data/paths.py)
+gamedata/
+*.esd
+*.anibnd
+*.parambnd
+*.paramdefbnd
+*.msgbnd
+# runtime data: recordings and records hold other players' Steam names / ids
+recordings/
+records/
+runs/
+league/
+logs/
+__pycache__/
+*.pyc
+.venv/
+*.pt
