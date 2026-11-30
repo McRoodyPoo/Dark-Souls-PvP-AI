@@ -62,6 +62,39 @@ def parse_tae(b: bytes, tae_id: int) -> dict:
     return out
 
 
+def parse_refs(b: bytes, tae_id: int) -> dict:
+    """{animation: the animation it borrows its events from} for this file's reference entries
+    (animation-file type 1: e.g. a79_3301 points at a79_3300 and adds only a few events of its own)."""
+    count, aoff = struct.unpack_from("<ii", b, 0x54)
+    out = {}
+    for i in range(count):
+        num, off = struct.unpack_from("<ii", b, aoff + 8 * i)
+        afo = struct.unpack_from("<7i", b, off)[6]
+        kind, _a, _b, ref = struct.unpack_from("<4i", b, afo)
+        if kind == 1 and ref > 0:
+            out[tae_id * 10000 + num] = ref
+    return out
+
+
+@lru_cache(maxsize=1)
+def all_refs() -> dict:
+    refs = {}
+    for f in read_bnd3(ANIBND):
+        if f["name"].endswith(".tae"):
+            refs.update(parse_refs(f["data"], int(Path(f["name"].replace("\\", "/")).stem[1:])))
+    return refs
+
+
+def events(aid: int) -> list:
+    """An animation's events, with the ones it borrows through reference entries (own events last)."""
+    anims, refs, out, seen = all_anims(), all_refs(), [], set()
+    while aid in anims and aid not in seen:
+        seen.add(aid)
+        out = anims[aid] + out
+        aid = refs.get(aid, -1)
+    return out
+
+
 @lru_cache(maxsize=1)
 def all_anims() -> dict:
     anims = {}

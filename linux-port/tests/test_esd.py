@@ -57,6 +57,26 @@ def test_reads_states_conditions_and_commands():
     assert g["states"][1]["conds"] == [] and esd.animation(s0) == ""
 
 
+def test_names_attack_animations_by_the_wikis_schema():
+    assert esd.action_name(3000) == "right hand quick attack A"
+    assert esd.action_name(4300) == "both hands strong attack A"
+    assert esd.action_name(3100) == "right hand kick" and esd.action_name(3600) == "right hand jumping attack"
+    assert esd.action_name(3305) == "right hand strong attack A (broken weapon)"
+
+
+def test_weapon_weight_rate_decides_how_early_a_cancel_opens():
+    """a35_3000's numbers: jump table 4 from 1967 ms, its early event (type 300, judged by weapon weight)
+    1833-1967 ms. Rate 0 opens it at the event's start, 1 not early at all, 0.7 in between."""
+    ev = [{"type": 0, "jt": 4, "start": 0.0, "end": 0.067},
+          {"type": 0, "jt": 4, "start": 1.967, "end": 3.0},
+          {"type": 300, "start": 1.833, "end": 1.967, "params": [(2 << 16) | 4, 0, 0]},
+          {"type": 300, "start": 1.9, "end": 1.967, "params": [(1 << 16) | 4, 0, 0]},     # another judge: ignored
+          {"type": 0, "jt": 26, "start": 2.1, "end": 3.0}]
+    assert esd.cancel_open_ms(ev, 4, 0.0) == 1833 and esd.cancel_open_ms(ev, 4, 1.0) == 1967
+    assert esd.cancel_open_ms(ev, 4, 0.7) == 1927
+    assert esd.cancel_open_ms(ev, 26, 0.0) == 2100 and esd.cancel_open_ms(ev, 32, 0.0) is None
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

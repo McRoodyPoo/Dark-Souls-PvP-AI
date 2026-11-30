@@ -15,10 +15,20 @@ victim animations (a00_9000-9491) are states nothing transitions into: the engin
   python tools/esd.py 1:46             # every transition out of group 1 state 46 (one-handed R1)
   python tools/esd.py --options 1:46   # where state 46 can go, by target state
   python tools/esd.py --anim 3000      # states that play this animation number
+  python tools/esd.py --weapon 200000  # this weapon's moves: state -> TAE animation -> hit and recovery times
   python tools/esd.py --check-tae      # ESD cancel gates vs TAE jump tables, per state
 
-The file names nothing: functions and commands are numbers. FUNCS / COMMANDS below are meanings
-inferred from how they are used in the mctde 0.88 c0000.esd (2026-11-30); each says how sure.
+How a state becomes frame data (Souls Modding Wiki, "Attack Animation Schema" and EquipParamWeapon):
+an attack state plays hand + action (3000 right hand, 4000 both hands, 5000 left hand; + 000 quick
+attack A, 100 kick, 300 strong attack, 500 running, 600 jumping, 900 after a roll...), and the weapon
+supplies the TAE file: its spAtkcategory (the override set) if that file has the animation, else its
+wepmotionCategory. So Longsword R1 = state 1:46 = 3000 = a23_3000. Recovery differs per weapon too:
+TAE event 300 opens a cancel early by up to its own length, scaled by the weapon's weaponWeightRate
+(0 = the whole event early, 1 = not early at all).
+
+The file names nothing: functions and commands are numbers. FUNCS / COMMANDS below are the names the
+Souls Modding Wiki gives ("wiki"), else meanings inferred from how they are used in the mctde 0.88
+c0000.esd (2026-11-30), each saying how sure. STATES / ACTIONS are the wiki's lists.
 The game files are not in this repo: point PTDE_CHR at the folder holding c0000.esd / c0000.anibnd
 (default: the Steam install's DATA/chr).
 """
@@ -39,23 +49,27 @@ DATA = 0x6C                                            # every offset in the fil
 # "likely": fits everywhere it is used; anything not listed is unknown.
 FUNCS = {
     0: "animation over (sure)",
-    100: "input requested, neutral: 0 R1, 2/3 cast, 10 backstep, 14 item, 15-18 roll direction (sure)",
+    100: "IsAtkRequest (wiki): 0 R1, 2 / 3 cast left / right, 10 backstep, 14 item, 15-18 roll direction",
+    101: "IsAtkReleaseRequest (wiki): the button was let go",
     102: "input requested while an action plays; same numbers as 100 (sure)",
+    103: "GetAtkDuration (wiki)",
     104: "weapon change asked for: 1 two-hand toggle, 2 left swap, 3 right swap (likely)",
     108: "roll / backstep requested: 15-18 direction, 10 backstep (sure)",
     109: "equipment change pending, 1-6 by slot (likely)",
     111: "cancel gate: attacks (likely)",
     112: "cancel gate: rolls, items, and attacks too (sure it gates them; which TAE id feeds it: unknown)",
-    115: "item use blocked (likely)",
-    116: "casting blocked (likely)",
+    115: "item menu open (likely, by analogy with 116)",
+    116: "IsMagicUseMenuOpened (wiki)",
     207: "grip: 1 one-handed, 2 left weapon two-handed, 3 right weapon two-handed (sure)",
     212: "stick pushed forward, with 220(5): kick / jump attack (likely)",
     222: "direction the hit came from, 0-3 (sure)",
     225: "weapon motion category of a hand (0 right, 1 left, -1 either): the aXX of TAE (sure)",
     227: "spell animation type (sure)",
     231: "item animation type; 69 and 70 are mctde's (sure)",
-    236: "damage level of the hit taken, 1-11 (sure)",
+    236: "damage level of the hit taken, 1-11: the wiki's dmgLevel table, 2 medium stun, 3 long... (sure)",
     237: "poise held (likely)",
+    249: "IsRightHandMagic (wiki)",
+    285: "attack attribute of the hit: 2 fire, 6 lightning (sure: matches the wiki's stun table)",
     300: "cancel gate: weapon change - TAE jump table 32 (likely: the weapon-change exits are the only "
          "ones a stun has that don't wait on 112, and the stun escape works in exactly 32's frames)",
     317: "stun lock: no rolling out while set (likely)",
@@ -64,7 +78,7 @@ FUNCS = {
 }
 # Commands, inferred the same way.
 COMMANDS = {
-    1: "play animation (full body, by weapon)",
+    1: "ChangeUpperBodyAnim (wiki)",
     3: "play animation: slot, number, layer, blend seconds",
     4: "play upper-body animation",
     13: "play upper-body animation (bows)",
@@ -73,6 +87,32 @@ COMMANDS = {
     9000: "debug text",
 }
 ANIM_COMMANDS = (1, 3, 4, 7, 10, 12, 13)
+
+# Attack action offsets (wiki, "Attack Animation Schema"); + 5 is the broken-weapon version.
+ACTIONS = {0: "quick attack A", 1: "quick attack B", 2: "quick attack A (repeated)", 30: "stats not met",
+           40: "quick attack A whiff", 41: "quick attack B whiff", 42: "quick attack A (repeated) whiff",
+           100: "kick", 150: "deflected A", 200: "deflected B", 201: "riposte A", 202: "riposte B",
+           203: "riposte C", 300: "strong attack A", 301: "strong attack after quick attack",
+           310: "strong attack B", 400: "backstab A", 401: "backstab B", 402: "backstab C", 403: "backstab D",
+           500: "running attack", 600: "jumping attack", 640: "jumping attack", 800: "plunging attack start",
+           801: "plunging attack continue", 810: "plunging attack end", 900: "quick attack after a roll",
+           940: "quick attack after a roll whiff", 980: "Hornet Ring riposte"}
+HANDS = {3: "right hand", 4: "both hands", 5: "left hand"}
+# Action-group states the wiki names (its "ESD State List"; the numbers hold for mctde's file where the
+# animations agree). Ranges are spelled out in the wiki; this is the part a fight uses.
+STATES = {0: "idle", 16: "estus start", 17: "estus empty", 18: "estus sip", 19: "estus end",
+          32: "1H roll forward", 33: "1H roll back", 34: "1H roll right", 35: "1H roll left", 38: "1H backstep",
+          41: "1H rolling R1", 45: "1H R1 while guarding", 46: "1H R1 A", 48: "1H R1 B", 49: "1H R1 A (repeated)",
+          59: "1H running / backstep R1", 60: "2H running / backstep R1",
+          75: "1H raise guard while moving", 76: "1H guard raise", 77: "1H guard hold", 78: "1H guard lower",
+          86: "left hand special (parries)", 89: "1H R2 A", 90: "1H R2 B",
+          94: "2H roll forward", 95: "2H roll back", 96: "2H roll right", 97: "2H roll left", 100: "2H backstep",
+          103: "2H rolling R1", 107: "2H R1 A", 109: "2H R1 B", 110: "2H R1 A (repeated)",
+          115: "2H R2 A", 116: "2H R2 B", 132: "unable to cast", 225: "backstabbing"}
+# Jump tables with a known meaning (wiki; 32 from DSAnimStudio's template). The other cancel ids are unnamed.
+JUMP_TABLES = {3: "guard type", 7: "turning disabled", 23: "AI combo cancel", 32: "cancel: weapon switch",
+               49: "can't be locked onto"}
+CANCEL_IDS = (4, 11, 16, 22, 26, 29, 31, 32)           # the cancels an attack's recovery opens (all of them)
 
 _OPS = {0x8C: "+", 0x8E: "-", 0x8F: "*", 0x90: "/", 0x91: "<=", 0x92: ">=", 0x93: "<", 0x94: ">",
         0x95: "==", 0x96: "!=", 0x98: "and", 0x99: "or"}
@@ -218,7 +258,8 @@ def animation(state) -> str:
 
 def _label(gid, state) -> str:
     a = animation(state)
-    return f"{gid}:{state['id']}" + (f" (anim {a})" if a else "")
+    name = STATES.get(state["id"]) if gid == 1 else None
+    return f"{gid}:{state['id']}" + (f" {name}" if name else "") + (f" (anim {a})" if a else "")
 
 
 def summary() -> None:
@@ -271,6 +312,72 @@ def find_anim(num: str) -> None:
                 print(_label(gid, s))
 
 
+def action_name(num: int) -> str:
+    hand, act = HANDS.get(num // 1000, ""), num % 1000
+    name = ACTIONS.get(act) or (ACTIONS.get(act - 5, "") + " (broken weapon)" if act - 5 in ACTIONS else "")
+    return f"{hand} {name}".strip()
+
+
+def cancel_open_ms(events, jt: int, weight_rate: float):
+    """When jump table `jt` opens in the animation's recovery, in ms, for a weapon of this weaponWeightRate.
+
+    The recovery window is the last one for that id; a type 300 event naming the id opens it early, by
+    (1 - rate) of the event's length when it is judged by weapon weight (type 2). Other judge types
+    (1 equip load, 3 / 4, 5 dexterity) aren't modelled: the full window start is returned for those."""
+    wins = [e for e in events if e["type"] == 0 and e["jt"] == jt]
+    if not wins:
+        return None
+    start = max(e["start"] for e in wins)
+    for e in events:
+        if e["type"] == 300 and e["params"] and e["params"][0] & 0xFFFF == jt and e["params"][0] >> 16 == 2:
+            if abs(e["end"] - start) < 0.05:           # the early event that runs into this window
+                start = e["start"] + weight_rate * (e["end"] - e["start"])
+    return round(start * 1000)
+
+
+def weapon_moves(weapon_id: int) -> None:
+    """Every attack state with the TAE animation this weapon plays in it, its hit and recovery times."""
+    import souls_param                                 # noqa: PLC0415  (needs GameParam.parambnd)
+    import tae                                         # noqa: PLC0415
+    souls_param.DATA = CHR.parent
+    tae.ANIBND = CHR / "c0000.anibnd"
+    w = souls_param.rows("EquipParamWeapon").get(weapon_id)
+    if w is None:
+        print(f"EquipParamWeapon {weapon_id}: not found")
+        return
+    base, over, rate = w["wepmotionCategory"], w["spAtkcategory"], w["weaponWeightRate"]
+    anims = tae.all_anims()
+    print(f"weapon {weapon_id}: wepmotionCategory {base}, spAtkcategory {over}, weaponWeightRate {rate:g}")
+    print(f"  {'state':6s} {'animation':31s} {'move':38s} {'hit ms':13s} cancels open ms (jump table)")
+    seen = set()
+    for s in groups()[1]["states"].values():
+        m = re.match(r"\(*([345]\d{3})\b", animation(s))
+        if not m:
+            continue
+        num = int(m.group(1))
+        aid = next((c * 10000 + num for c in (over, base) if c and c * 10000 + num in anims), None)
+        if aid is None or (num, aid) in seen:
+            continue
+        seen.add((num, aid))
+        ev = tae.events(aid)
+        hits = ", ".join(f"{e['start'] * 1000:.0f}-{e['end'] * 1000:.0f}" for e in ev if e["type"] == 1) or "-"
+        opens = {j: cancel_open_ms(ev, j, rate) for j in CANCEL_IDS}
+        known = {j: t for j, t in opens.items() if t is not None}
+        if known:
+            first = min(known, key=known.get)
+            last = max(known.values())
+            txt = f"first {known[first]} ({first}), all by {last}" + (f", weapon switch {known[32]}" if 32 in known else "")
+        else:
+            txt = "-"
+        tag = " (override)" if aid // 10000 == over and over != base else ""
+        ref = tae.all_refs().get(aid)
+        if ref:
+            tag += f" = a{ref // 10000:02d}_{ref % 10000:04d}"
+        # the wiki's action table is for the right hand and both hands; left-hand numbers mean other things
+        name = STATES.get(s["id"]) or (f"left hand {num}" if num // 1000 == 5 else action_name(num))
+        print(f"  1:{s['id']:<4} a{aid // 10000:02d}_{aid % 10000:04d}{tag:22s} {name:38.38s} {hits:13s} {txt}")
+
+
 def check_tae() -> None:
     """Do the ESD's cancel gates and TAE's jump tables agree about which states can be left early?
 
@@ -316,6 +423,9 @@ if __name__ == "__main__":
         summary()
     elif args[0] == "--check-tae":
         check_tae()
+    elif args[0] == "--weapon":
+        for a in args[1:]:
+            weapon_moves(int(a))
     elif args[0] == "--anim":
         find_anim(args[1])
     elif args[0] == "--options":
